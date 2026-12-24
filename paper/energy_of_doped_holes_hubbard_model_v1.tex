@@ -1,0 +1,686 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\hypersetup{
+  pdftitle={Strong Repulsion Gives the Holes in the Hubbard Model the Energy of a Liquid Drop at Every Light Doping},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\kb}[1]{\lvert #1\rangle\langle #1\rvert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\re}{Re}
+
+\title[The energy of doped holes in the Hubbard model at every light doping]{Strong Repulsion Gives the Holes in the Hubbard Model the Energy of a Liquid Drop at Every Light Doping}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82D40, 81V74, 35P15}
+\keywords{Hubbard model, $t$-$J$ model, doped antiferromagnet, light doping, energy of holes, surface energy, chemical potential, strong coupling, free Fermi sea, determinantal point process, Berezin--Li--Yau inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25587402}{December 24, 2026, 04:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TFVQW.GLZQT}{mathpreprints.org/TFVQW.GLZQT}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Take a few electrons out of an antiferromagnetic insulator with a strong repulsion $U$. Do the holes spread out, or do they gather? We study the Hubbard model with nearest neighbor hops on the square and on the cubic lattice ($d=2$ and $d=3$). We show that at large $U$ the energy of the holes is that of gathered holes, however low the doping. Let $R=(U/4)^{1/(d+2)}$, which is the order of the size of a ferromagnetic droplet around one hole. After the trivial part is subtracted, the energy of $h$ holes looks like the energy of a liquid drop: it is $R^{-2}$ times the sum of a volume term $\kappa_dh$, a term of the exact order $h^{1-1/d}$ of a surface, and an error of at most $\zeta h$, where $\zeta$ is small for large $U$. The second term is larger than this error if $U$ is large depending on $h$. This holds for every number of holes up to the density at which the ferromagnetic phase fills the lattice. The number $\kappa_d$ is the energy per hole of a large ferromagnetic region with free holes in an undoped antiferromagnet. So at every fixed $U$ that is large enough, the energy per hole of many holes stays close to $\kappa_dR^{-2}$ down to zero doping, while before this was known only at hole densities of the order $R^{-d}$. The jump of the chemical potential at half filling is smaller than the gap for one hole and one doubly occupied site, by at least a fixed multiple of $R^{-2}$. For the $t$-$J$ model with many holes we also describe the neighborhood of a typical hole, up to errors that are small if $J$ is small, however low the doping: on every fixed multiple of the scale $R$ it is one ferromagnet, in which the other holes form a free Fermi sea with a density that does not depend on the doping. We do not show that the holes form one connected region. The surface energy comes from a positive term in the trace inequalities of two earlier papers, which was not needed there.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/TFVQW.GLZQT}{mathpreprints.org/TFVQW.GLZQT} and \href{https://github.com/david44hello/paper_energy-of-doped-holes-hubbard-model/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 04:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25587402}{doi:10.5281/zenodo.25587402} (latest \href{https://doi.org/10.5281/zenodo.25587401}{25587401}) \textperiodcentered{} \href{https://github.com/david44hello/paper_energy-of-doped-holes-hubbard-model/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Results}
+
+\subsection{The model}
+Let $d=2$ or $3$, let $\Lambda=(\Z/L\Z)^d$ with $L\ge4$ even, and $N=L^d$. The Hubbard model on $\Lambda$ is
+\[
+ H=V_{\rm hop}+\frac U2\sum_{x}(n_x-1)^2,\qquad V_{\rm hop}=-\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big).
+\]
+$E_h$ is its lowest energy with $N-h$ electrons. Let $\Pi$ be the projection onto the states with no doubly occupied site. On its range, with $h$ holes, let
+\[
+ K=\Pi V_{\rm hop}\Pi+2dh,\qquad H_{tJ}=\Pi V_{\rm hop}\Pi-J\sum_{\langle x,y\rangle}P_{xy},\qquad J=\frac4U ,
+\]
+where $P_{xy}$ is the projection onto the singlet of the spins at $x$ and $y$, and zero if one of the sites is empty. $F_h$ is the lowest energy of $H_{tJ}$ with $h$ holes. The kinetic energy $K$ of the holes is not negative. The doping energies are
+\[
+ X_h=E_h-E_0-h\Big(\frac U2-2d\Big),\qquad Y_h=F_h-F_0+2dh .
+\]
+Let $a=\lim_{L\to\infty}-F_0/(JN)$. This is the largest possible value of $\sum_{\langle x,y\rangle}\langle P_{xy}\rangle$ per site, and it is a number that depends only on $d$. Let $\abs{B_1}$ be the volume of the unit ball,
+\begin{equation}\label{eq:constants}
+ R=J^{-1/(d+2)},\quad K_d=\frac d{d+2}\,(2\pi)^2\abs{B_1}^{-2/d},\quad\rho_*=\Big(\frac{ad}{2K_d}\Big)^{d/(d+2)},\quad\kappa_d=K_d\,\rho_*^{2/d}+\frac a{\rho_*} .
+\end{equation}
+A large region with parallel spins and $\rho R^{-d}$ free holes per site costs the kinetic energy $K_d\rho^{2/d}R^{-2}$ and the exchange energy $a\rho^{-1}R^{-2}$ per hole, to leading order. The sum is smallest at $\rho=\rho_*$, with the value $\kappa_dR^{-2}$. That a lightly doped antiferromagnet separates into such a region and an undoped antiferromagnet was proposed by Emery, Kivelson and Lin \cite{EKL}. For $d=2$ they found the numbers $\rho_*$ and $\kappa_2$ with this state as a trial state, see also \cite{PL}.
+
+\subsection{The main theorem}
+
+\begin{theorem}\label{thm:main}
+Let $d=2$ or $3$. There are constants $0<c_0<C_0$, which depend only on $d$, such that for every $\zeta>0$ there are $U_\zeta$ and $C_\zeta$ with the following property. Let $U\ge U_\zeta$, let $L\ge C_\zeta R$ be even, and let $Z_h$ be $X_h$ or $Y_h$. Then
+\begin{align}
+ R^2Z_h&\ge\kappa_d\,h+c_0\,h^{1-1/d}-\zeta h&&\text{for }1\le h\le N,\label{eq:lower}\\
+ R^2Z_h&\le\kappa_d\,h+C_0\,h^{1-1/d}+\zeta h&&\text{for }1\le h<\rho_*R^{-d}N .\label{eq:upper}
+\end{align}
+For $Z_h=Y_h$ the term $\zeta h$ in \eqref{eq:upper} can be omitted.
+\end{theorem}
+
+That $\kappa_d$ is the right constant was proved in \cite{II,III} at densities of the order $R^{-d}$. There it was shown that $R^2X_h/h$ and $R^2Y_h/h$ converge to $\kappa_d$ in the limit
+\begin{equation}\label{eq:limit}
+ R\to\infty,\qquad L/R\to\infty,\qquad\frac hN\,R^d\to c ,\qquad 0<c<\rho_* .
+\end{equation}
+In \cite{G} the case $h=1$ was solved, where $R^2X_1$ and $R^2Y_1$ converge to a number $C_1>\kappa_d$, see \eqref{eq:C1}. Between one hole and a density of the order $R^{-d}$ only bounds with other constants were known \cite[Theorem 1.2]{G}. Theorem~\ref{thm:main} covers all numbers of holes at once, and the volume of the torus does not appear in the error. We state two special cases. In the first one $U$ is fixed.
+
+\begin{corollary}[Every low doping at fixed repulsion]\label{cor:fixed}
+Let $\zeta>0$, let $U\ge U_\zeta$ be fixed, and let $h=h_L\to\infty$ as $L\to\infty$ with $h<\rho_*R^{-d}N$. Then
+\[
+ \kappa_d-\zeta\le\liminf_{L\to\infty}\frac{R^2X_h}h\le\limsup_{L\to\infty}\frac{R^2X_h}h\le\kappa_d+\zeta ,
+\]
+and the same holds for $Y_h$. The hole density $h/N$ may converge to any number in $[0,\rho_*R^{-d}]$, and in particular to zero.
+\end{corollary}
+
+\begin{corollary}[A fixed number of holes]\label{cor:drop}
+For every $j\ge1$, in the limit $R\to\infty$, $L/R\to\infty$,
+\[
+ \kappa_d\,j+c_0\,j^{1-1/d}\le\liminf R^2X_j\le\limsup R^2X_j\le\kappa_d\,j+C_0\,j^{1-1/d},
+\]
+and the same holds for $Y_j$.
+\end{corollary}
+
+So the energy of $j$ holes is similar to that of a drop of a liquid: the first term is proportional to the volume, and the second one has the order of the surface. We do not determine its coefficient. Consider holes in separate places far from each other, with $j_1,j_2,\dots$ holes and $\sum_ij_i=j$. The volume energies add up to $\kappa_dj$, but $\sum_ij_i^{1-1/d}$ is large if there are many places. This leads to statements on the positions of the holes, which we give for the $t$-$J$ model.
+
+\begin{corollary}[Clusters]\label{cor:clusters}
+Distances are measured in the maximum norm, and every hole is counted among the holes in its neighborhood.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item For every $H\ge1$ and $\zeta>0$ there are $R_0$, $M$ and $h_0$ such that the following holds for $R\ge R_0$, $L\ge MR$ and $h_0\le h<\rho_*R^{-d}N$. In every ground state of $H_{tJ}$ with $h$ holes the expected number of holes that have fewer than $H$ holes within the distance $MR$ is at most $\zeta h$.
+\item There is a constant $C$ that depends only on $d$, and for every $j\ge1$ there is $R_j$, such that the following holds for $R\ge R_j$ and $L\ge R_jR$. In every ground state of $H_{tJ}$ with $j$ holes and for every $\varepsilon>0$, the expected number of holes that have fewer than $\varepsilon j$ holes within the distance $Cj^{1/d}R$ is at most $C\varepsilon^{1/d}j$.
+\end{enumerate}
+\end{corollary}
+
+In (a) the coupling $J=R^{-d-2}$ can be fixed, and the hole density can be arbitrarily small. So for every given $H$ and every $J$ that is small enough, depending on $H$, a large number of holes on a large torus does not form clusters with fewer than $H$ holes, such as single holes or pairs, at distances larger than $MR$ from each other, however low the doping. A gas of small clusters at smaller distances is excluded by Theorem~\ref{thm:typical}. In (b) let $r=Cj^{1/d}R$. We choose as many holes as possible with distances larger than $2r$ from each other, such that each of them has at least $\varepsilon j$ holes within the distance $r$. There are at most $\varepsilon^{-1}$ of them. So all holes, up to an expected number of at most $C\varepsilon^{1/d}j$, lie in at most $\varepsilon^{-1}$ balls of radius $2r$, and this number does not depend on $j$. The radius $r$ has the order of the size of a ferromagnetic region with $j$ holes.
+
+A much more precise statement holds for a typical hole. Let $F_\infty(y,y')$ be the kernel of the projection $\one(-\Delta<\kappa_d)$ in $L^2(\R^d)$, so that $F_\infty(y,y)=\rho_*$. The free Fermi sea with density $\rho_*$ is described by the determinantal point process with this kernel. If one of its particles is at $0$, the others form the determinantal process with the kernel \cite{ST}
+\begin{equation}\label{eq:palm}
+ F_\infty(y,y')-\rho_*^{-1}F_\infty(y,0)F_\infty(0,y') .
+\end{equation}
+
+\begin{theorem}[The neighborhood of a typical hole]\label{thm:typical}
+Let $\ell>0$, and consider ground states of $H_{tJ}$ with $h$ holes along a sequence with
+\[
+ R\to\infty,\qquad L/R\to\infty,\qquad h\to\infty,\qquad h<\rho_*R^{-d}N .
+\]
+Choose the positions $X$ of the holes at random with their joint law in the ground state, and then one of the $h$ holes with equal probabilities. Let $x_0$ be its position, and let $W=x_0+\big(R\,[-\frac\ell2,\frac\ell2)^d\cap\Z^d\big)$ be the box of side $\ell R$ around $x_0$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item The positions of the other holes in $W$, relative to $x_0$ and divided by $R$, converge in law to the determinantal process with the kernel \eqref{eq:palm} in the box of side $\ell$ around $0$.
+\item Let $\mathbf S_W$ be the total spin of $W$, and $\langle\cdot\rangle_X$ the expectation in the ground state under the condition that the holes are at $X$. Then $(\frac12\abs W)^{-2}\,\E\langle\mathbf S_W^2\rangle_X\to1$.
+\end{enumerate}
+\end{theorem}
+
+The hole density $hR^d/N$ in units of $R^{-d}$ may go to zero in an arbitrary way. So for every given accuracy the theorem describes the ground states at each fixed $U=4R^{d+2}$ that is large enough, for all lower densities, if $h$ and $L/R$ are large. This is an approximation and not an exact limit at fixed $U$, where the positions of the holes divided by $R$ lie on a lattice. A typical hole is surrounded by a ferromagnet, in which the other holes form a free Fermi sea with the density $\rho_*R^{-d}$, on every fixed multiple of the scale $R$, however low the doping. In \cite{IV} this was shown for windows around random sites, if $hR^d/N$ converges to a positive number. We use the lemmas of that paper, and the localization of this paper to reach low densities.
+
+The last consequence is on the gap at half filling. By the particle-hole transformation $E_{-h}=E_h$ is the lowest energy with $N+h$ electrons.
+
+\begin{corollary}[The jump of the chemical potential]\label{cor:gap}
+Let $\zeta>0$, let $U\ge U_\zeta$ be fixed, and let $h=h_L\to\infty$ with $h/N\to0$. Then for large $L$
+\[
+ \Big\lvert\frac{E_h+E_{-h}-2E_0}h-\big(U-4d+2\kappa_dR^{-2}\big)\Big\rvert\le3\zeta R^{-2} .
+\]
+\end{corollary}
+
+Let $\mathcal E(\delta)$ be the limit of the energy per site $E_h/N$ for $L\to\infty$, $h/N\to\delta$. It is a convex and even function of the hole density $\delta$, where $\delta<0$ means more than one electron per site. The jump of the chemical potential at half filling is the difference of its one-sided derivatives at $\delta=0$. By \eqref{eq:lower} and \eqref{eq:upper} at all small densities $\delta>0$, in the limit $\delta\to0$, this number differs from $U-4d+2\kappa_dR^{-2}$ by at most $2\zeta R^{-2}$. For $h=1$ the quotient in Corollary~\ref{cor:gap} is $U-4d+2C_1R^{-2}+o(R^{-2})$ by \cite[Theorem 1.3]{G}, with
+\begin{equation}\label{eq:C1}
+ C_1=\min_{r>0}\Big(\frac{\lambda_1(B_1)}{r^2}+a\abs{B_1}r^d\Big)\approx\begin{cases}8.52\,\sqrt a,&d=2,\\13.73\,a^{2/5},&d=3,\end{cases}\qquad\kappa_d\approx\begin{cases}5.01\,\sqrt a,&d=2,\\7.38\,a^{2/5},&d=3.\end{cases}
+\end{equation}
+Here $\lambda_1(B_1)$ is the lowest Dirichlet eigenvalue of $-\Delta$ in the unit ball. So for every fixed large $U$ and large $L$ the jump of the chemical potential is smaller than the gap $E_1+E_{-1}-2E_0$ for one hole and one doubly occupied site. If the upper or the lower limit for $L\to\infty$ is taken first, the difference, multiplied by $R^2$, converges to $2(C_1-\kappa_d)$ as $U\to\infty$.
+
+\subsection{What is not shown}
+The constants $c_0$ and $C_0$ are far from each other, and we do not compute $c_0$. So we do not show that the holes form one connected region, and Theorem~\ref{thm:main} does not prove \cite[Conjecture 9.2]{G}, which says that the limits $e_j$ of $R^2X_j$ exist and satisfy $e_{j+k}<e_j+e_k$. At fixed $U$ the error $\zeta h$ is larger than the surface energy if $h$ is large. So we cannot decide whether the energy density at fixed $U$ is exactly an affine function of the hole density near zero, which is asked in \cite[Section 9]{G}. For the Hubbard model we state no result on the neighborhood of a typical hole, because at fixed $U$ and very low doping there are more empty sites from virtual pairs of an empty and a doubly occupied site than from doping.
+
+\subsection{Related work}
+The energy of the surface of a polarized region with holes was calculated for $d=2$ by Eisenberg, Berkovits, Huse and Altshuler \cite{EBHA}, for classical spins and with the two leading terms of Weyl's law. White and Affleck \cite{WA} studied the droplet with one hole numerically. For the Falicov--Kimball model, in which one species of particles does not move, Freericks, Lieb and Ueltschi \cite{FLU} proved segregation at large repulsion with upper and lower bounds for the energy that contain a term proportional to the boundary. There the boundary is measured on the scale of the lattice. Pryadko, Kivelson and Hone \cite{PKH} found an attraction between fixed holes or stripes in an antiferromagnet, which is mediated by spin waves. The clusters in this paper have another origin, the kinetic energy of the holes. More references are in \cite{G,I,II,III}.
+
+\subsection{Idea of the proof}
+The upper bound is a computation with free fermions in a cube with parallel spins (Section~\ref{sec:upper}). For the lower bound we combine three observations.
+\begin{enumerate}[leftmargin=1.7em]
+\item \emph{A term that was dropped.} In \cite{II,III} the kinetic energy of holes in a set $\Omega$ of sites is bounded from below by the energy of free fermions, with the help of an inequality for pairs of momenta. This inequality has on its right side the integral of $\abs{\hat{\boldsymbol m}(K)}^2J(K)$ with a function $J(K)\ge0$, where $\boldsymbol m$ is the field of the spin directions, extended by zero outside of $\Omega$. It was only used that $J\ge0$. But the proofs give $J(K)\ge c\min(\abs K^2,1)$, in units of the Fermi momentum. In \cite{IV} this term controls the turning of the spins. Here we use another part of it. Since $\boldsymbol m$ jumps at the boundary of $\Omega$, this term is at least the energy of a surface (Section~\ref{sec:surface}). For the optimal density of holes the volume terms cancel exactly, and the surface energy remains (Section~\ref{sec:few}).
+\item \emph{Holes in a box.} A state with $n$ holes in a box of side $MR$ can be repeated periodically, or inserted into an antiferromagnet at some places. This gives a state at a density of the order $R^{-d}$ or higher, to which the theorems of \cite{II,III} apply (Section~\ref{sec:boxes}).
+\item \emph{Localization.} We divide the torus into boxes of side $MR$ and use a smooth partition of unity for every hole. Holes close to the walls are replaced by spins. This does not increase the exchange energy, and for the remaining holes such a site behaves as a site with a hole did before: a hop onto it has the amplitude zero. The errors are proportional to the number of holes and not to the volume, because the exchange bonds are cut only around boxes that contain holes (Section~\ref{sec:localization}). At low doping most boxes are empty. The others can be collected in an antiferromagnet at a fixed density, and there the results of \cite{IV} on the neighborhood of a hole apply (Section~\ref{sec:typical}).
+\end{enumerate}
+
+\medskip\noindent\textbf{Conventions.} $C,c>0$ are constants that depend only on $d$ and may change from line to line. $\one_\Omega$ is the indicator function of $\Omega$. We write $\int\dd K$ for the integral over $(-\pi,\pi]^d$ with the measure $(2\pi)^{-d}\dd K$, and $\hat u(K)=\sum_xe^{-iK\cdot x}u(x)$. A sum over $\langle x,y\rangle$ runs over the bonds, that is, over the pairs of nearest neighbors. The letter $E$ with a box as an index is an energy, and $\E$ is an expectation. Let
+\begin{equation}\label{eq:L}
+ L_{1,d}=\int_{\R^d}(\abs p^2-1)_-\frac{\dd p}{(2\pi)^d}=\frac{2\abs{B_1}}{(d+2)(2\pi)^d} .
+\end{equation}
+Free fermions with chemical potential $\mu$ have the density $(1+\frac d2)L_{1,d}\,\mu^{d/2}$, and the minimum of $K_d\rho^{1+2/d}-\mu\rho$ over $\rho$ is $-L_{1,d}\,\mu^{1+d/2}$. By \eqref{eq:constants}, $\kappa_d=(1+\frac2d)K_d\rho_*^{2/d}$ is the chemical potential for the density $\rho_*$. So
+\begin{equation}\label{eq:cancel}
+ \Big(1+\frac d2\Big)L_{1,d}\,\kappa_d^{d/2}=\rho_*,\qquad L_{1,d}\,\kappa_d^{1+d/2}=\kappa_d\rho_*-K_d\,\rho_*^{1+2/d}=a .
+\end{equation}
+
+\section{The kinetic energy with a surface term}\label{sec:surface}
+
+\subsection{Surfaces on the lattice}
+For $0<\mu\le1$ and $m\ge0$ let
+\begin{equation}\label{eq:phi}
+ \varphi_\mu(m)=\min\big(m,\ \mu^{-1/2}m^{1-1/d}\big) .
+\end{equation}
+The function $\varphi_\mu$ is increasing, and $\varphi_\mu(m)/m$ is nonincreasing. So $\varphi_\mu$ is subadditive.
+
+\begin{lemma}\label{lem:surface}
+Let $\Omega\subset\Z^d$ be finite and let $u:\Z^d\to\R^k$ satisfy $\abs{u(x)}=1$ for $x\in\Omega$ and $u(x)=0$ for $x\notin\Omega$. Then for $0<\mu\le1$
+\[
+ \int\min\Big(\frac{\abs K^2}\mu,1\Big)\abs{\hat u(K)}^2\dd K\ge c\,\varphi_\mu(\abs\Omega) .
+\]
+\end{lemma}
+\begin{proof}
+Let $\Omega\ne\emptyset$. For an integer $r\ge1$ let $B_r=\{z\in\Z^d:\abs{z}_\infty\le r\}$, and let $s=\lceil\mu^{-1/2}\rceil\le2\mu^{-1/2}$. The mean of $1-\cos K\cdot z$ over $z\in B_s$ is at most $\min(2,\frac12ds^2\abs K^2)\le2d\min(\abs K^2/\mu,1)$. By Plancherel's theorem
+\[
+ \int(1-\cos K\cdot z)\abs{\hat u(K)}^2\dd K=\frac12\sum_x\abs{u(x+z)-u(x)}^2\ge V(z),\qquad V(z)=\#\{x\in\Omega:\ x+z\notin\Omega\} .
+\]
+In fact, every $x\in\Omega$ with $x+z\notin\Omega$ contributes $\frac12$ to the sum in the middle, and so does every $x\notin\Omega$ with $x+z\in\Omega$. Both sets have $\abs\Omega-\abs{\Omega\cap(\Omega-z)}=V(z)$ elements. So it is enough to show that the mean of $V$ over $B_s$ is at least $c\,\varphi_\mu(\abs\Omega)$.
+
+Let $r=\lceil\abs\Omega^{1/d}\rceil$. Then $\abs{B_r}\ge2^d\abs\Omega$. For $r'\ge r$ we have $\sum_{z\in B_{r'}}\abs{\Omega\cap(\Omega-z)}\le\abs\Omega^2\le\frac12\abs\Omega\abs{B_{r'}}$, so the mean of $V$ over $B_{r'}$ is at least $\frac12\abs\Omega$. If $s\ge r$, this proves the claim. Now let $s<r$ and $m=\lceil r/s\rceil\le2r/s$. The function $V$ is subadditive, $V(z+z')\le V(z)+V(z')$, because $x\in\Omega$ and $x+z+z'\notin\Omega$ imply that $x+z\notin\Omega$, or that $x+z\in\Omega$ and $(x+z)+z'\notin\Omega$. We write $z\in B_r$ as the sum of the $m$ vectors
+\[
+ z_i=\lfloor iz/m\rfloor-\lfloor(i-1)z/m\rfloor,\qquad i=1,\dots,m,
+\]
+with the integer part taken in every coordinate. Each coordinate of $z_i$ differs from the one of $z/m$ by less than $1$, and $\abs{z/m}_\infty\le s$, so $z_i\in B_s$. For given $i$ and $w\in B_s$ there are at most $(2m)^d$ points $z\in B_r$ with $z_i=w$. Since $2m(2s+1)\le12r$, the mean of $V(z_i)$ over $z\in B_r$ is at most $(2m)^d\abs{B_s}/\abs{B_r}\le6^d$ times the mean of $V$ over $B_s$. So
+\[
+ \tfrac12\abs\Omega\le\frac1{\abs{B_r}}\sum_{z\in B_r}V(z)\le6^dm\,\frac1{\abs{B_s}}\sum_{w\in B_s}V(w) ,
+\]
+and $m\le2r/s\le4\abs\Omega^{1/d}\mu^{1/2}$.
+\end{proof}
+
+\subsection{The trace inequality}
+We use the notation of \cite[Section 4]{II} for $d=3$ and of \cite[Section 4]{III} for $d=2$. In both papers $\cQ_\theta(\Gamma)$ is a linear function of positive operators $\Gamma$ on $\ell^2(\Z^d;\C^2)$. It is a lower bound for a bounded form that replaces the kinetic energy. The number $\theta$ is $0.347$ for $d=3$ and $0.534$ for $d=2$. For a finite set $\Omega\subset\Z^d$ and unit vectors $\chi(x)\in\C^2$, $x\in\Omega$, let $\boldsymbol n(x)=\ip{\chi(x)}{\boldsymbol\sigma\chi(x)}$, a unit vector in $\R^3$, and $\boldsymbol m=\one_\Omega\boldsymbol n$.
+
+\begin{proposition}\label{prop:trace}
+There is $c>0$, depending only on $d$, such that for every integer $n_0\ge1$, every $\zeta>0$ and every sufficiently small $\eta>0$ there is $\mu_0\in(0,1]$ with the following property. Let $0<\mu\le\mu_0$, let $s_0\ge1$ be an integer with $2^{n_0}s_0\in[\frac12\eta\mu^{-1/2},\eta\mu^{-1/2}]$, and let $\cQ_\theta$ be defined with $n_0$ and $s_0$ as in \cite[Section 4]{II,III}. Then for all $\Omega$ and $\chi$ as above and for every operator $0\le\Gamma\le\one_\Omega\kb\chi$
+\[
+ \cQ_\theta(\Gamma)-\mu\Tr\Gamma\ge-(1+\zeta)L_{1,d}\,\mu^{1+d/2}\abs\Omega+c\,\mu^{1+d/2}\varphi_\mu(\abs\Omega) .
+\]
+\end{proposition}
+\begin{proof}
+Without the last term this is \cite[Proposition 4.2]{II} and \cite[Proposition 4.2]{III}. The left side is linear in $\Gamma$, and the right side does not depend on $\Gamma$. So it is enough to consider projections of finite rank, as in these proofs. For them \cite[Theorem 2.3]{II} and \cite[Theorem 2.3]{III} state that
+\begin{equation}\label{eq:pair}
+ \cQ_\theta(\Gamma)-\mu\Tr\Gamma+\abs\Omega\int(w(p)-\mu)_-\dd p\ge\int T(K)\,J(K)\dd K .
+\end{equation}
+Here $w$ is a function on the torus of momenta with $\int(w-\mu)_-\dd p\le(1+\zeta)L_{1,d}\,\mu^{1+d/2}$. For $d=3$ we have $T(K)=\tr\abs{\hat P(K)}^2$ with $P=\one_\Omega\kb\chi=\frac12\one_\Omega(1+\boldsymbol n\cdot\boldsymbol\sigma)$, so $T=\frac12(\abs{\hat\one_\Omega}^2+\abs{\hat{\boldsymbol m}}^2)$. For $d=2$ we have $T(K)=\tr\abs{\hat N(K)}^2$ with $N=\one_\Omega\boldsymbol n\cdot\boldsymbol\sigma$, so $T=2\abs{\hat{\boldsymbol m}}^2$. In both cases $T\ge\frac12\abs{\hat{\boldsymbol m}}^2$. The function $J$ depends on the choice of a map $\Phi$. The maps chosen in \cite[Section 11]{II} and \cite[Section 12]{III} have the property that
+\begin{equation}\label{eq:Jlower}
+ J(K)\ge c\,\mu^{1+d/2}\min\Big(\frac{\abs K^2}\mu,1\Big)\qquad\text{for all }K\ne0 .
+\end{equation}
+This is what is shown there, see also \cite[Lemma 2.1]{IV}. In units with $\mu=1$ it is proved for $0<\abs K\le\frac12R$, where $R$ is a large constant of these proofs, that $J(K)\ge\frac12c_0\min(\abs K^2,1)$ with a constant $c_0>0$, see the end of \cite[Section 11.3]{II} and of \cite[Section 12.3]{III}. For $\abs K\ge\frac12R$ the last displays of \cite[Section 11.4]{II} and \cite[Section 12.4]{III} bound $J(K)$ from below by a positive constant of the continuum minus $o(1)$. The number $n_0$ in these proofs is fixed first. Then $R$, and after it the bounds for $\eta$ and $\mu$, are chosen depending on $n_0$. But the lower bounds that remain are fixed fractions of constants of the continuum, so $c$ in \eqref{eq:Jlower} does not depend on $n_0$. Now \eqref{eq:pair}, \eqref{eq:Jlower} and Lemma~\ref{lem:surface} with $u=\boldsymbol m$ prove the claim.
+\end{proof}
+
+\subsection{Many holes}
+
+\begin{theorem}\label{thm:general}
+There is $c_1>0$, depending only on $d$, and for all $M_0\ge1$ and $0<\zeta<1$ there are $\varepsilon_0>0$, $C_1$ and $Q_0$ such that the following holds for all $0<\varepsilon\le\varepsilon_0$, $L\ge C_1/\varepsilon$, $0<\mu\le M_0\varepsilon^2$ and every $\Omega\subset\Lambda$. Every state with $h\ge1$ holes satisfies
+\begin{equation}\label{eq:general}
+ \langle K\rangle+Q_0\varepsilon^2\sum_{x\notin\Omega}\langle p_x\rangle\ \ge\ (\mu-\zeta\varepsilon^2)\,h-(1+\zeta)L_{1,d}\,\mu^{1+d/2}\abs\Omega+c_1\,\mu^{1+d/2}\varphi_\mu(\abs\Omega) .
+\end{equation}
+Here $p_x$ is the projection onto the event that there is a hole at $x$.
+\end{theorem}
+\begin{proof}
+Without the last term this is \cite[Theorem 9.1]{II} for $d=3$ and \cite[Theorem 10.1]{III} for $d=2$. We describe the only place where the proof changes. Let $c_1\le L_{1,d}$ and $\tau=\sum_{x\notin\Omega}\langle p_x\rangle$. Since $\varphi_\mu(m)\le m$, the last two terms on the right side of \eqref{eq:general} have a sum of at most zero. So \eqref{eq:general} is trivial if $\mu\le\zeta\varepsilon^2$, if $Q_0\varepsilon^2\tau\ge\mu h$ or if $\langle K\rangle\ge\mu h$, and as in the two proofs we may exclude these cases.
+
+Steps 1 to 3 of the proofs remain the same. In Step 4 there are functions $\eta_\iota$ with $\sum_\iota\eta_\iota^2=1$ on $\Lambda$ and supports in boxes $Q_\iota$, and for every label $\omega$ an operator $0\le\Gamma_{\omega,\iota}\le\norm{f_\omega}^2\one_{\Omega\cap Q_\iota}P_\omega$, where $\int\norm{f_\omega}^2\dd\omega=1$. We apply Proposition~\ref{prop:trace} instead of \cite[Proposition 4.2]{II} and \cite[Proposition 4.2]{III}. This gives the additional term
+\[
+ c\,\mu^{1+d/2}\sum_\iota\varphi_\mu(\abs{\Omega\cap Q_\iota})\int\norm{f_\omega}^2\dd\omega\ \ge\ c\,\mu^{1+d/2}\varphi_\mu(\abs\Omega) ,
+\]
+because the boxes $Q_\iota$ cover $\Lambda$ and $\varphi_\mu$ is increasing and subadditive. So the last inequality of Step 4 becomes
+\[
+ (1+C\delta)\langle K\rangle\ge\mu(h-\tau)-(1+C\delta)L_{1,d}\,\mu^{1+d/2}\abs\Omega+c\,\mu^{1+d/2}\varphi_\mu(\abs\Omega)-C\delta\varepsilon^2h ,
+\]
+where $\delta$ is a small parameter that depends on $\zeta$ and $M_0$. This implies the claim as before.
+\end{proof}
+
+\section{A fixed number of holes on a torus of side \texorpdfstring{$BR$}{BR}}\label{sec:few}
+
+We write $Y_n(\Lambda')$ for the doping energy $Y_n$ on a torus $\Lambda'$.
+
+\begin{proposition}\label{prop:few}
+There is $c_2>0$, depending only on $d$, such that for all $n\ge1$, $0<\zeta<1$ and $B_0\ge1$ there are $B\ge B_0$ and $R_0$ with the following property. For $R\ge R_0$ and the torus $\Lambda'$ of side $2\lceil BR\rceil$
+\[
+ R^2\,Y_n(\Lambda')\ge\kappa_d\,n+c_2\,n^{1-1/d}-\zeta n .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1, two chemical potentials.} Let
+\[
+ \psi(m)=m-\frac{L_{1,d}\,m^{1+d/2}-a}{2\rho_*} .
+\]
+By \eqref{eq:cancel} we have $\psi(\kappa_d)=\kappa_d$ and $\psi'(\kappa_d)=\frac12$. We fix $m_1>\kappa_d$ and $c>0$, depending only on $d$, with $\psi(m_1)\ge\kappa_d+c$. We use Theorem~\ref{thm:general} with $\varepsilon=R^{-1}$, with $\mu=mR^{-2}$ for $m\in\{\kappa_d,m_1\}$, with $M_0=\max(1,m_1)$ and the given $\zeta$. We take $B\ge B_0$ so large that $2BR\ge C_1/\varepsilon$. In the following $n$, $\zeta$ and $B$ are fixed and $R\to\infty$, and $o(1)$ is a quantity that goes to zero in this limit.
+
+\emph{Step 2, readings of the exchange energy.} Let $\psi_0$ be a ground state of $H_{tJ}$ on $\Lambda'$ with $n$ holes, and $k=\langle K\rangle$. Let $\mathcal P=\sum_{\langle x,y\rangle}P_{xy}$, and let $A(\Lambda')=-F_0/J$ be its largest expectation in states without holes. If the empty sites of a state are filled with arbitrary spins, then $\langle\mathcal P\rangle$ does not decrease. So
+\[
+ Y_n(\Lambda')=k+JD,\qquad D=A(\Lambda')-\langle\mathcal P\rangle\ge0 .
+\]
+We may assume that $R^2Y_n(\Lambda')\le(\kappa_d+1)n$, since otherwise there is nothing to prove if $c_2\le1$. So $R^2k\le Cn$. As in \cite[Section 6]{G} let
+\[
+ l=\lfloor R^{(d+1)/(2d)}\rfloor,\qquad\eta=(R/l^d)^{1/2},\qquad\text{so}\quad l=o(R),\quad\eta=o(1),\quad R/(\eta l^d)=o(1) .
+\]
+We divide $\Lambda'$ into cells $B_i$ with sides in $[l,2l]$, and let $A_i=\abs{B_i}^{-1}\sum_{\langle x,y\rangle\subset B_i}P_{xy}$. These operators commute with each other and with the positions of the holes, and $0\le A_i\le a$ by \eqref{eq:AQ} below, because a state with holes can be filled with spins. By \cite[Lemma 6.1]{G} there is an ensemble of states $\psi_s$ with $n$ holes, indexed by readings $s=(s_i)$ of the $A_i$, with the following properties. We write $\langle\cdot\rangle_s$ for the expectation in $\psi_s$ and $\E$ for the average over the readings.
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item $(\E\langle K\rangle_s)^{1/2}\le k^{1/2}+Cn^{1/2}/(\eta l^d)$, and so $R^2\,\E\langle K\rangle_s\le R^2k+o(1)$.
+\item $\E\sum_x\langle p_x\rangle_s\abs{s_{i(x)}}\le Cl^2k+\eta n$, where $i(x)$ is the cell of $x$.
+\item $\langle A_i\rangle_s\le s_i+\eta$, and $\E\langle A_i\rangle_s=\langle A_i\rangle$, because the $A_i$ commute.
+\end{enumerate}
+Let $\tau_R=(l^2/R^2+\eta)^{1/2}=o(1)$, let $\Omega_s$ be the union of the cells with $s_i\le\tau_R$, and $v_s=R^{-d}\abs{\Omega_s}$. By (ii) and Markov's inequality the expected number of holes outside of $\Omega_s$ is small,
+\[
+ \E\sum_{x\notin\Omega_s}\langle p_x\rangle_s\le\tau_R^{-1}(Cl^2k+\eta n)\le Cn\tau_R=o(1) .
+\]
+The torus has $\abs{\Lambda'}\le CB^dR^d$ sites. By product states $A(\Lambda')\ge\sum_iA(B_i)$, where $A(B_i)$ is the largest expectation of $\sum_{\langle x,y\rangle\subset B_i}P_{xy}$, and $A(B_i)\ge(a-C/l)\abs{B_i}$, again by \eqref{eq:AQ}. There are at most $C\abs{\Lambda'}/l$ bonds between different cells. With (iii) we get
+\[
+ D\ge\E\sum_i\abs{B_i}\big(a-\langle A_i\rangle_s\big)-\frac{C\abs{\Lambda'}}l\ge(a-\tau_R-\eta)\,\E\abs{\Omega_s}-\frac{C\abs{\Lambda'}}l .
+\]
+Since $R^2J=R^{-d}$, this means that $R^2JD\ge a\,\E v_s-o(1)$. In particular $\E v_s\le Cn+o(1)$, because $R^2JD\le R^2Y_n(\Lambda')\le Cn$.
+
+\emph{Step 3, one reading.} We apply Theorem~\ref{thm:general} to $\psi_s$ and $\Omega_s$. For $\mu=mR^{-2}$ and $\abs\Omega=R^dv$ we have $\mu^{1+d/2}\abs\Omega=R^{-2}m^{1+d/2}v$ and
+\[
+ \mu^{1+d/2}\varphi_\mu(\abs\Omega)=R^{-2}m^{1+d/2}\min\big(v,\ m^{-1/2}v^{1-1/d}\big) .
+\]
+Let $T_s=R^2\langle K\rangle_s+Q_0\sum_{x\notin\Omega_s}\langle p_x\rangle_s+a\,v_s$. If $v_s\le n/(2\rho_*)$, we use $m=m_1$ and leave out the surface term. By \eqref{eq:cancel} $L_{1,d}\,m_1^{1+d/2}>a$, so
+\[
+ T_s\ge(m_1-\zeta)n-\big((1+\zeta)L_{1,d}\,m_1^{1+d/2}-a\big)\frac n{2\rho_*}\ge\psi(m_1)\,n-C\zeta n\ge(\kappa_d+c)\,n-C\zeta n .
+\]
+If $v_s\ge n/(2\rho_*)$, we use $m=\kappa_d$. The volume terms cancel by \eqref{eq:cancel}, up to the factor $1+\zeta$. Since $v_s\ge1/(2\rho_*)$, the minimum in the surface term is at least $c\,v_s^{1-1/d}\ge c\,n^{1-1/d}$. So
+\[
+ T_s\ge(\kappa_d-\zeta)\,n-\zeta a\,v_s+c\,n^{1-1/d} .
+\]
+In both cases $T_s\ge\kappa_dn+c\,n^{1-1/d}-C\zeta n-\zeta av_s$, because $n\ge n^{1-1/d}$.
+
+\emph{Step 4, the average.} By Step 2 the average of $T_s$ is at most $R^2k+R^2JD+o(1)=R^2Y_n(\Lambda')+o(1)$, and $\E v_s\le Cn+o(1)$. So
+\[
+ R^2\,Y_n(\Lambda')\ge\kappa_d\,n+c\,n^{1-1/d}-C\zeta n-o(1) .
+\]
+We define $c_2=\min(c,1)$ with this constant $c$ and use the argument with $\zeta/(2C)$ in place of $\zeta$.
+\end{proof}
+
+\section{Holes in a box}\label{sec:boxes}
+
+A \emph{box} $Q$ is a product of $d$ intervals of integers. We consider the bonds inside $Q$. For $0\le n\le\abs Q$ let $E_Q(n)$ be the lowest energy of
+\[
+ H_Q=2dn+\Pi V_{\rm hop}^Q\Pi-J\sum_{\langle x,y\rangle\subset Q}P_{xy}
+\]
+with $n$ holes in $Q$ and no doubly occupied site, where $V^Q_{\rm hop}$ contains the hops on the bonds in $Q$. For a set $V$ of sites let $A(V)$ be the largest expectation of $\sum_{\langle x,y\rangle\subset V}P_{xy}$ in states with one spin at every site of $V$. So $E_Q(0)=-JA(Q)$, and $F_0=-JA(\Lambda)$ on a torus $\Lambda$.
+
+If the sides of $Q$ lie in $[q,2q]$ with an integer $q\geq 1$, then
+\begin{equation}\label{eq:AQ}
+ A(Q)\le a\abs Q\le A(Q)+Cq^{d-1} .
+\end{equation}
+To see this we divide a large torus $\Lambda$ into translates of $Q$. The product of optimal states in the boxes shows that $A(\Lambda)\ge(N/\abs Q)A(Q)$, because $P_{xy}\ge0$ on the bonds between the boxes. Since $P_{xy}\le1$ and there are at most $d(2q)^{d-1}N/\abs Q$ such bonds, we also have $A(\Lambda)\le(N/\abs Q)(A(Q)+d(2q)^{d-1})$. We divide by $N$ and let $L\to\infty$.
+
+\begin{lemma}\label{lem:insert}
+Let $Q$ be a box with sides in $[q,2q]$, let $1\le n\le\abs Q$, and let $\Lambda$ be a torus of side $L>2q$ that contains $m\ge1$ disjoint translates of $Q$. Then
+\[
+ E_Q(n)+aJ\abs Q\ge\frac1m\,Y_{mn}(\Lambda)-CJq^{d-1} .
+\]
+\end{lemma}
+\begin{proof}
+Let $V$ be the union of the translates. We take the product of the ground states of $H_Q$ with $n$ holes in the translates and of a state without holes on $\Lambda\setminus V$ that is optimal for $A(\Lambda\setminus V)$. The number of electrons in every part is fixed. So the hops between different parts have the expectation zero, and the operators $-JP_{xy}$ on the bonds between them have an expectation of at most zero. This gives
+\[
+ F_{mn}+2dmn\le m\,E_Q(n)-JA(\Lambda\setminus V) .
+\]
+There are at most $Cmq^{d-1}$ bonds with one end in a translate and the other end outside of it. So $A(\Lambda)\le A(\Lambda\setminus V)+mA(Q)+Cmq^{d-1}$. With $F_0=-JA(\Lambda)$ and $A(Q)\le a\abs Q$ we get $Y_{mn}(\Lambda)\le m(E_Q(n)+aJ\abs Q+CJq^{d-1})$.
+\end{proof}
+
+\begin{proposition}\label{prop:box}
+For all $M\ge1$ and $0<\zeta<1$ there is $R_0$ such that for $R\ge R_0$, $q=\lceil MR\rceil$, every box $Q$ with sides in $[q,2q]$ and every $1\le n\le\abs Q$
+\[
+ R^2\big(E_Q(n)+aJ\abs Q\big)\ge\kappa_d\,n+c_2\,n^{1-1/d}-\zeta n .
+\]
+\end{proposition}
+\begin{proof}
+We have $R^2Jq^{d-1}\le CM^{d-1}R^{-1}$, which goes to zero as $R\to\infty$. We choose $H$ with $c_2H^{-1/d}\le\frac14\zeta$.
+
+\emph{At most $H$ holes.} For each of the finitely many $n\le H$ we use Proposition~\ref{prop:few} with $\frac12\zeta$ in place of $\zeta$ and $B_0=3M$. The torus $\Lambda'$ has a side larger than $2q$ and contains a translate of $Q$. So Lemma~\ref{lem:insert} with $m=1$ gives the claim for large $R$.
+
+\emph{More than $H$ holes.} Suppose that the claim is false for arbitrarily large $R$. Then there are a sequence of $R$ that goes to infinity and corresponding $Q$ and $n>H$ with
+\begin{equation}\label{eq:false}
+ R^2\big(E_Q(n)+aJ\abs Q\big)<\kappa_d\,n+c_2\,n^{1-1/d}-\zeta n\le\big(\kappa_d-\tfrac34\zeta\big)n .
+\end{equation}
+Let $c_*=\min((4M)^{-d},\frac12\rho_*)$. Since $\abs Q\le(2q)^d\le(4MR)^d$, we have $n/\abs Q\ge c_*R^{-d}$. For every member of the sequence we choose an even common multiple $L$ of the sides of $Q$, so large that $L/R\to\infty$ and $nR^d/L^d\to0$ along the sequence. The torus $\Lambda$ of side $L$ consists of $N/\abs Q$ translates of $Q$. Let $m=\lceil c_*R^{-d}N/n\rceil$. This is at most the integer $N/\abs Q$. The number $h=mn$ satisfies $c_*\le hR^d/N\le c_*+nR^d/N$, so $hR^d/N\to c_*\in(0,\rho_*)$. By \cite[Theorem 1.2]{II} for $d=3$ and \cite[Theorem 1.2]{III} for $d=2$ we have $R^2Y_h(\Lambda)/h\to\kappa_d$. By Lemma~\ref{lem:insert}
+\[
+ \frac{R^2}n\big(E_Q(n)+aJ\abs Q\big)\ge\frac{R^2Y_h(\Lambda)}h-\frac{CM^{d-1}}{nR} .
+\]
+The right side converges to $\kappa_d$. This contradicts \eqref{eq:false}.
+\end{proof}
+
+\section{Localization of the holes}\label{sec:localization}
+
+We use the representation of states from \cite[Section 2]{I}. A state with $h$ holes is given by an antisymmetric function $f$ on $\Lambda^h$ whose value $f(X)$ at $X=(x_1,\dots,x_h)$ is a state of the spins on $\Lambda\setminus X$, with values in an auxiliary space $\cR$ that purifies the state. It vanishes if two entries of $X$ coincide, and $\sum_X\norm{f(X)}^2=1$. If $i$ is the index of one hole, we write $X=(\hat X;x)$ with $x=x_i$. Then
+\begin{equation}\label{eq:kinetic}
+ \langle K\rangle=\sum_{i=1}^h\sum_{\hat X}\sum_{\langle x,y\rangle}\norm{f(\hat X;y)-U_{yx}f(\hat X;x)}^2 ,
+\end{equation}
+where $U_{yx}$ is the unitary operator that moves the spin at $y$ to $x$. If $y\in\hat X$, the term means $\norm{f(\hat X;x)}^2$, if $x\in\hat X$, it means $\norm{f(\hat X;y)}^2$, and it is zero if both sites are in $\hat X$. For functions $f$ that are not normalized we use the same formula and speak of a state with the norm $\norm f$.
+
+\begin{proposition}\label{prop:localize}
+Let $1\le w\le t\le q$ be integers and $L>2q$. For every state on $\Lambda$ with $h\geq 1$ holes there is a partition of $\Lambda$ into boxes with sides in $[q,2q]$ with the following properties. For $x$ in a box $Q$ let $D(x)$ be the smallest distance of a coordinate of $x$ from the two ends of its interval. There are, on some probability space, random positions $X$ with the law $\norm{f(X)}^2$, a random set $S\subset\{1,\dots,h\}$ that contains all $i$ with $D(x_i)\ge w$, and with
+\[
+ n_Q=\#\{i\in S:\ x_i\in Q\}
+\]
+for every box $Q$ with $n_Q\ge1$ a random state $\sigma_Q$ with $n_Q$ holes in $Q$, such that
+\begin{gather}
+ \E\,(h-\abs S)\le\frac{Cw}q\,h ,\qquad\E\,\#\{i:\ D(x_i)<t\}\le\frac{Ct}q\,h ,\label{eq:dropped}\\
+ \langle H_{tJ}\rangle+2dh-F_0\ \ge\ \E\sum_{Q:\,n_Q\ge1}\big[\langle H_Q\rangle_{\sigma_Q}+aJ\abs Q-CJq^{d-1}\big]-\frac{Ch}{wq} .\label{eq:localized}
+\end{gather}
+\end{proposition}
+\begin{proof}
+\emph{Step 1, the cut-off.} We divide the circle $\Z/L\Z$ into intervals with lengths in $[q,2q]$. The products of $d$ such intervals are boxes that form a partition of $\Lambda$. We have $D(x)=0$ exactly if $x$ has a neighbor in another box. Let
+\[
+ \alpha(x)=\frac\pi2\min\Big(1,\frac{D(x)}w\Big),\qquad\eta=\sin\alpha,\qquad\eta'=\cos\alpha .
+\]
+So $\eta^2+\eta'^2=1$. For neighbors $x,y$ we have $\abs{\alpha(x)-\alpha(y)}\le\frac\pi{2w}$, also if they lie in different boxes, where $\alpha(x)=\alpha(y)=0$. Hence
+\begin{equation}\label{eq:gradeta}
+ \abs{\eta(x)-\eta(y)}^2+\abs{\eta'(x)-\eta'(y)}^2=2-2\cos\big(\alpha(x)-\alpha(y)\big)\le\frac C{w^2} .
+\end{equation}
+This is zero unless $D(x)<w$ or $D(y)<w$. We average over all translations of the partition. At a given site the probability of $D<t$ is at most $Ct/q$, because every interval has at least the length $q$ and at most $2t$ such points. The same holds for $w$ in place of $t$. So the averages of
+\[
+ \sum_X\norm{f(X)}^2\sum_i\eta'(x_i)^2\qquad\text{and}\qquad\sum_X\norm{f(X)}^2\sum_i\sum_{y:\langle x_i,y\rangle}\Big(\abs{\eta(x_i)-\eta(y)}^2+\abs{\eta'(x_i)-\eta'(y)}^2\Big)
+\]
+are at most $Chw/q$ and $Ch/(wq)$, and the average of $\sum_X\norm{f(X)}^2\,\#\{i:D(x_i)<t\}$ is at most $Cht/q$. We fix a translation for which all three quantities are at most four times these bounds.
+
+\emph{Step 2, removal of holes.} For $S\subset\{1,\dots,h\}$ and $X\in\Lambda^h$ let $X_S=(x_i)_{i\in S}$, $Z=(x_i)_{i\notin S}$, and
+\begin{equation}\label{eq:g}
+ g_{S,Z}(X_S)=\prod_{i\in S}\eta(x_i)\prod_{i\notin S}\eta'(x_i)\;f(X)\otimes\bigotimes_{i\notin S}\kern-1pt\lvert\uparrow\rangle_{x_i} .
+\end{equation}
+We set $g_{S,Z}(X_S)=0$ if two entries of $X$ are equal. For fixed $S$ and $Z$ this is an antisymmetric function on $\Lambda^S$, whose value at $X_S$ is a state of the spins on $\Lambda\setminus X_S$. So it is a state with $\abs S$ holes. The holes that do not belong to $S$ are replaced by spins at fixed places. We have
+\[
+ \sum_{S,Z}\sum_{X_S}\norm{g_{S,Z}(X_S)}^2=\sum_X\norm{f(X)}^2\prod_i\big(\eta(x_i)^2+\eta'(x_i)^2\big)=1 .
+\]
+So $\norm{g_{S,Z}(X_S)}^2$ is the joint law of $X$ and a random set $S$. For given $X$ the indices $i$ belong to $S$ independently of each other with the probabilities $\eta(x_i)^2$. This probability is $1$ if $D(x_i)\ge w$. By Step 1 this gives \eqref{eq:dropped}.
+
+\emph{Step 3, the kinetic energy.} We claim that
+\begin{equation}\label{eq:IMS}
+ \sum_{S,Z}\langle K\rangle_{g_{S,Z}}\le\langle K\rangle_f+\frac{Ch}{wq} .
+\end{equation}
+We fix $i$, the positions $\hat X$ of the other holes, and a bond $\langle x,y\rangle$. For $S\ni i$ let $S'=S\setminus\{i\}$ and $W_{S'}=\prod_{i'\in S'}\eta(x_{i'})\prod_{i'\notin S'\cup\{i\}}\eta'(x_{i'})$. The sum of $W_{S'}^2$ over all $S'\subset\{1,\dots,h\}\setminus\{i\}$ is $1$.
+
+Let first $x,y\notin\hat X$, and let $v_1=f(\hat X;y)$, $v_2=U_{yx}f(\hat X;x)$. The additional spins at the sites of $Z$ are not touched by the hop from $x$ to $y$. So the terms with $i$ and this bond on the left side of \eqref{eq:IMS} are, after the sum over $S'$,
+\[
+ \norm{\eta(y)v_1-\eta(x)v_2}^2\le\norm{\eta(y)v_1-\eta(x)v_2}^2+\norm{\eta'(y)v_1-\eta'(x)v_2}^2 .
+\]
+Since $\eta^2+\eta'^2=1$, the right side is
+\[
+ \norm{v_1-v_2}^2+\Big(\abs{\eta(x)-\eta(y)}^2+\abs{\eta'(x)-\eta'(y)}^2\Big)\re\ip{v_1}{v_2} ,
+\]
+and $\re\ip{v_1}{v_2}\le\frac12\norm{f(\hat X;y)}^2+\frac12\norm{f(\hat X;x)}^2$.
+
+Now let $y\in\hat X$ and $x\notin\hat X$. In $\langle K\rangle_f$ the term is $\norm{f(\hat X;x)}^2$. Let $y$ be the position of the hole $i'$. If $i'\in S$, the term for $g_{S,Z}$ is $W_{S'}^2\eta(x)^2\norm{f(\hat X;x)}^2$ by definition. If $i'\notin S$, then there is a spin at $y$ in the state $g_{S,Z}$, and the hole $i$ may hop to $y$. But $g_{S,Z}=0$ if the hole $i$ is at $y$, because $f$ vanishes if two entries of $X$ coincide. So the term is again $\norm{0-U_{yx}g_{S,Z}}^2=W_{S'}^2\eta(x)^2\norm{f(\hat X;x)}^2$. The sum over $S'$ is at most $\norm{f(\hat X;x)}^2$. The case $x\in\hat X$, $y\notin\hat X$ is the same, and if both are in $\hat X$, both sides are zero. We sum over $i$, $\hat X$ and the bonds and use Step 1. This proves \eqref{eq:IMS}.
+
+\emph{Step 4, the exchange energy.} For given $X$ and $S$ a bond $\langle x,y\rangle$ contributes to $\langle P_{xy}\rangle$ in the state $g_{S,Z}$ if $x,y\notin X_S$. If $x,y\notin X$, the contributions of all $S$ add up to $\ip{f(X)}{P_{xy}f(X)}$. The other contributions are not negative. So $\sum_{S,Z}\langle P_{xy}\rangle_{g_{S,Z}}\ge\langle P_{xy}\rangle_f$, and with \eqref{eq:IMS}
+\begin{equation}\label{eq:total}
+ \langle H_{tJ}\rangle_f+2dh=\Big\langle K-J\sum_{\langle x,y\rangle}P_{xy}\Big\rangle_f\ge\sum_{S,Z}\Big\langle K-J\sum_{\langle x,y\rangle}P_{xy}\Big\rangle_{g_{S,Z}}-\frac{Ch}{wq} .
+\end{equation}
+
+\emph{Step 5, independent boxes.} We fix $S$ and $Z$. The function $g=g_{S,Z}$ vanishes if one of the $\abs S$ holes is at a site with $D=0$. So no hole hops from one box to another one, and the number of holes in every box is conserved. We can write $g=\sum_{\boldsymbol n}g^{\boldsymbol n}$, where $\boldsymbol n=(n_Q)_Q$ are the numbers of holes in the boxes, and the energy of $g$ is the sum of the energies of the $g^{\boldsymbol n}$. We fix $\boldsymbol n$, and let $\sigma_Q$ be the restriction of the normalized state $g^{\boldsymbol n}/\norm{g^{\boldsymbol n}}$ to the observables in $Q$. It is a state with $n_Q$ holes in $Q$. So $\sigma_Q$ is a function of $S$, $Z$ and $\boldsymbol n$, which are random with the weight $\norm{g^{\boldsymbol n}_{S,Z}}^2$. The hops between different boxes have the expectation zero in $g^{\boldsymbol n}$. Let $\mathcal O$ be the set of boxes with $n_Q\ge1$, and $V$ the union of the others. There are at most $Cq^{d-1}\abs{\mathcal O}$ bonds between a box in $\mathcal O$ and its complement, and $-JP_{xy}\ge-J$ on them. The remaining terms are the operators $H_Q$ for $Q\in\mathcal O$, and the exchange operators on the bonds in $V$, where there are no holes. So
+\[
+ \Big\langle K-J\sum_{\langle x,y\rangle}P_{xy}\Big\rangle_{g^{\boldsymbol n}}\ge\norm{g^{\boldsymbol n}}^2\Big[\sum_{Q\in\mathcal O}\big(\langle H_Q\rangle_{\sigma_Q}-CJq^{d-1}\big)-JA(V)\Big] .
+\]
+A product state shows that $A(\Lambda)\ge A(V)+\sum_{Q\in\mathcal O}A(Q)$. With \eqref{eq:AQ} we get
+\[
+ -JA(V)\ge F_0+J\sum_{Q\in\mathcal O}A(Q)\ge F_0+\sum_{Q\in\mathcal O}\big(aJ\abs Q-CJq^{d-1}\big) .
+\]
+We insert this, sum over $\boldsymbol n$, $S$ and $Z$, and use \eqref{eq:total}. Since the sum of all $\norm{g^{\boldsymbol n}}^2$ is $1$, this gives \eqref{eq:localized}.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound \eqref{eq:lower}]
+Let first $Z_h=Y_h$. We may assume $\zeta<1$. Let $M\ge1$, $q=\lceil MR\rceil$ and $w=\lceil M^{1/2}R\rceil$, let $R$ be large and $L>2q$. We use Proposition~\ref{prop:localize} with $t=w$ for a ground state of $H_{tJ}$. For every box with $n_Q\ge1$ we use $\langle H_Q\rangle_{\sigma_Q}\ge E_Q(n_Q)$ and Proposition~\ref{prop:box}, with $\frac14\zeta$ in place of $\zeta$. Since $R^2Jq^{d-1}\le CM^{d-1}R^{-1}$ and $R^2/(wq)\le M^{-3/2}$,
+\begin{equation}\label{eq:sumboxes}
+ R^2Y_h\ge\E\sum_Q\big[\kappa_d\,n_Q+c_2\,n_Q^{1-1/d}\big]-\Big(\frac\zeta4+\frac{CM^{d-1}}R+\frac C{M^{3/2}}\Big)h .
+\end{equation}
+Here we used that $\sum_Qn_Q=\abs S\le h$, so that also the number of boxes with $n_Q\ge1$ is at most $h$. We have $\sum_Qn_Q^{1-1/d}\ge\abs S^{1-1/d}\ge\abs S\,h^{-1/d}$ and $\E\abs S\ge(1-CM^{-1/2})h$ by \eqref{eq:dropped}. So
+\[
+ R^2Y_h\ge\kappa_d\,h+c_2\,h^{1-1/d}-\Big(\frac\zeta4+\frac C{M^{1/2}}+\frac{CM^{d-1}}R\Big)h .
+\]
+We choose $M$ large and then $R$ large, depending on $\zeta$, so that the bracket is at most $\frac12\zeta$. This proves \eqref{eq:lower} for $Y_h$ with $c_0=c_2$ and $C_\zeta=3M$, for $U\ge U_\zeta$. For $X_h$ we use \cite[Theorem 1.2]{G}, which states that for large $U$
+\begin{equation}\label{eq:transfer}
+ \abs{X_h-Y_h}\le C\,h\,U^{-2/(d+1)}\qquad\text{for all }1\le h\le N .
+\end{equation}
+Since $U=4R^{d+2}$, we have $R^2U^{-2/(d+1)}\le R^{-2/(d+1)}$, which is small for large $U$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{lemma}\label{lem:weyl}
+Let $\sigma_h$ be the sum of the $h$ smallest numbers $\abs k^2$, $k\in\{1,2,\dots\}^d$, counted with multiplicity. Then $\pi^2\sigma_h\le K_d\,h^{1+2/d}+C\,h^{1+1/d}$.
+\end{lemma}
+\begin{proof}
+This is Weyl's law for a cube with an estimate of the remainder. Let $v=2^{-d}\abs{B_1}$, and let $\nu(r)$ be the number of $k\in\{1,2,\dots\}^d$ with $\abs k\le r$. The cubes $k+[0,1)^d$ of these points cover all points $x$ with $\abs x\le r$ and $x_a\ge1$ for all $a$. So $\nu(r)\ge vr^d-Cr^{d-1}$ for all $r>0$, if $C$ is large. Let $r_h^2$ be the largest of the $h$ numbers. Then
+\[
+ \sigma_h=r_h^2\,h-\sum_k(r_h^2-\abs k^2)_+=r_h^2\,h-\int_0^{r_h}2r\,\nu(r)\dd r\le\sup_{r>0}\Big(r^2h-\frac{2v}{d+2}\,r^{d+2}+C\,r^{d+1}\Big) .
+\]
+With $r=(h/v)^{1/d}t$ the bracket is $h^{1+2/d}v^{-2/d}\big(t^2-\frac2{d+2}t^{d+2}+C'h^{-1/d}t^{d+1}\big)$. Since $h\ge1$, the supremum is attained for $t\le C$, and it is at most $\frac d{d+2}+Ch^{-1/d}$, because $t^2-\frac2{d+2}t^{d+2}\le\frac d{d+2}$. The claim follows, since $\pi^2v^{-2/d}\frac d{d+2}=K_d$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound \eqref{eq:upper}]
+Let $1\le h<\rho_*R^{-d}N$ and $T=\lfloor R(h/\rho_*)^{1/d}\rfloor$. Then $T\le L-1$. We have $\rho_*<1$, because $a\le d$ and $K_d>\frac12d^2$. So $T^d\ge h$ if $R\ge2$. By the bound for $\nu$ in the last proof the $h$ smallest $\abs k$ are at most $Ch^{1/d}$, and so the corresponding $k$ lie in $\{1,\dots,T\}^d$ if $R$ is large. Let $Q$ be a cube of side $T$ in $\Lambda$. In $Q$ we put $h$ holes and $T^d-h$ electrons with parallel spins, and on $\Lambda\setminus Q$ a state without holes that is optimal for $A(\Lambda\setminus Q)$. The holes in $Q$ are free spinless fermions with Dirichlet conditions. The eigenvalues of $K$ for one hole are $\sum_a(2-2\cos\frac{\pi k_a}{T+1})\le\frac{\pi^2\abs k^2}{(T+1)^2}$, $k\in\{1,\dots,T\}^d$. The hops between $Q$ and its complement have the expectation zero, and the exchange operators on the bonds between them lower the energy. So by Lemma~\ref{lem:weyl}
+\[
+ F_h+2dh\le\frac{K_d\,h^{1+2/d}+C\,h^{1+1/d}}{(T+1)^2}-JA(\Lambda\setminus Q) .
+\]
+By \eqref{eq:AQ} we have $A(\Lambda)\le A(\Lambda\setminus Q)+A(Q)+CT^{d-1}\le A(\Lambda\setminus Q)+aT^d+CT^{d-1}$. We insert $T+1\ge R(h/\rho_*)^{1/d}\ge T$ and $J=R^{-d-2}$ and get
+\[
+ R^2Y_h\le K_d\,\rho_*^{2/d}h+C\,h^{1-1/d}+\frac{a\,h}{\rho_*}+\frac CR\,h^{1-1/d}\le\kappa_d\,h+C_0\,h^{1-1/d} .
+\]
+This is \eqref{eq:upper} for $Y_h$ without the term $\zeta h$. For $X_h$ we use \eqref{eq:transfer}.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:main}. Corollaries~\ref{cor:fixed} and \ref{cor:drop} follow immediately. In Corollary~\ref{cor:drop} we let $\zeta\to0$ after $R\to\infty$, for fixed $j$. Corollary~\ref{cor:gap} follows from Corollary~\ref{cor:fixed}, because $E_{-h}=E_h$ and therefore $E_h+E_{-h}-2E_0=h(U-4d)+2X_h$.
+
+\section{Clusters and the neighborhood of a typical hole}\label{sec:typical}
+
+\subsection{Clusters}
+\begin{proof}[Proof of Corollary~\ref{cor:clusters}]
+\emph{(a)} We use \eqref{eq:sumboxes} for a ground state with $h$ holes, together with \eqref{eq:upper} for $Y_h$. Let $\zeta'>0$ be small. We take $M$ large and then $R$ large, depending on $\zeta'$. Since $\E\sum_Qn_Q=\E\abs S\ge(1-CM^{-1/2})h$, we get
+\[
+ c_2\,\E\sum_Qn_Q^{1-1/d}\le C_0\,h^{1-1/d}+\zeta'h .
+\]
+Let $i\in S$ be a hole in a box $Q$ with $n_Q\ge H$. All sites of $Q$ have at most the distance $2q\le4MR$, so this hole has at least $H$ holes within the distance $4MR$. The number of the other holes is at most
+\[
+ (h-\abs S)+\sum_{Q:\,n_Q<H}n_Q\le(h-\abs S)+H^{1/d}\sum_Qn_Q^{1-1/d} .
+\]
+Its expectation is at most $CM^{-1/2}h+c_2^{-1}H^{1/d}(C_0h^{-1/d}+\zeta')h$. This is at most $\zeta h$ if $\zeta'$ is small, $M$ is large and $h\ge h_0$. Since $X$ has the law of the positions of the holes in the ground state, the claim follows with $4M$ in place of $M$.
+
+\emph{(b)} We use Proposition~\ref{prop:localize} with $q=\lceil j^{1/d}R\rceil$ and $t=w=\lceil R\rceil$. Then $\E(j-\abs S)\le Cj^{1-1/d}$ and $R^2j/(wq)\le j^{1-1/d}$. Proposition~\ref{prop:box} with $M=j^{1/d}$ and $\zeta=\frac12j^{-1/d}$ holds for all boxes if $R$ is large, depending on $j$. So
+\[
+ \kappa_d\,j+C_0\,j^{1-1/d}\ge R^2Y_j\ge\E\sum_Q\big[\kappa_d\,n_Q+c_2\,n_Q^{1-1/d}\big]-C\,j^{1-1/d}-\frac{C_j}R ,
+\]
+and $\E\sum_Qn_Q\ge j-Cj^{1-1/d}$. For large $R$ this gives $\E\sum_Qn_Q^{1-1/d}\le Cj^{1-1/d}$. As in (a), the expected number of holes that have fewer than $\varepsilon j$ holes within the distance $2q\le4j^{1/d}R$ is at most
+\[
+ \E(j-\abs S)+(\varepsilon j)^{1/d}\,\E\sum_Qn_Q^{1-1/d}\le C\,j^{1-1/d}+C\,\varepsilon^{1/d}j .
+\]
+If $\varepsilon j\ge1$, then $j^{1-1/d}\le\varepsilon^{1/d}j$, and this is the claim. If $\varepsilon j<1$, there are no such holes, because every hole counts itself.
+\end{proof}
+
+
+\subsection{The excess at every density of holes}
+We use the notation and the results of \cite{IV}. Lemma 3.1 of that paper is stated for a hole density $hR^d/N$ that converges to a positive number. Here we need its main part with a bound that is uniform in the density and in the state. For a state $\psi$ of $H_{tJ}$ with $h$ holes let
+\[
+ Y(\psi)=\langle H_{tJ}\rangle+2dh-F_0 .
+\]
+Suppose that we have a random variable $s$, states $\psi_s$ with $h$ holes and sets $\Omega_s\subset\Lambda$. For every $\psi_s$ we take the labels $\omega$ with the weights $\norm{f_\omega}^2$, and for $\Omega_s$ the boxes $Q_\iota$, the cut-off functions $\eta_\iota$ and the operators $\Gamma=\Gamma_{\omega,\iota}\le P=P_{\omega,\iota}$ of \cite[Section 3]{IV}, for the chemical potential $\mu=\kappa_dR^{-2}$. We also average over the translations of the family of the boxes $Q_\iota$. For a quantity $G$ that depends on all this let
+\begin{equation}\label{eq:Estar}
+ \E_*G=\E\int\norm{f_\omega}^2\sum_\iota G\dd\omega .
+\end{equation}
+Let $\mathcal X(\Gamma)\ge0$ be the excess \cite[(2.1)]{IV}.
+
+\begin{lemma}\label{lem:uniform}
+For every $0<\xi<1$ there is $R_\xi$, and there is a choice of the parameters in the construction of the $Q_\iota$, $\eta_\iota$ and $\Gamma_{\omega,\iota}$, such that the following holds for $R\ge R_\xi$, $L\ge R_\xi R$, all $h\ge1$ with $hR^d/N\le\rho_*$, and every state $\psi$ of $H_{tJ}$ with $h$ holes and $Y(\psi)\le(\kappa_d+1)hR^{-2}$. There are a random variable $s$, states $\psi_s$ with $h$ holes and sets $\Omega_s\subset\Lambda$ such that the law of the positions of the holes in $\psi$ is the average over $s$ of the laws in $\psi_s$, and
+\begin{equation}\label{eq:uniform}
+ Y(\psi)\ge\kappa_dhR^{-2}+\E_*\mathcal X(\Gamma)-\xi NJ,\qquad\E\sum_{x\notin\Omega_s}\langle p_x\rangle_s\le\xi h .
+\end{equation}
+The number $R_\xi$ depends only on $\xi$ and $d$, and not on $h$, $N$ or the state.
+\end{lemma}
+\begin{proof}
+We repeat Step 2 in the proof of Proposition~\ref{prop:few} for the torus $\Lambda$, and keep track of the errors relative to $h$ and to $N$. Let $k=\langle K\rangle$ and $D=A(\Lambda)-\langle\mathcal P\rangle$ in the state $\psi$. As there, $D\ge0$ and $Y(\psi)=k+JD$. So $k\le(\kappa_d+1)hR^{-2}$. Let $l$, $\eta$, the cells $B_i$ of $\Lambda$, the operators $A_i$ and the states $\psi_s$ be as there. The $A_i$ commute with the positions of the holes. So the law of the positions does not change on the average over $s$. Let $o(1)$ be a quantity that goes to zero as $R\to\infty$, with a bound that depends only on $d$, and later also on $\tau$ and $\zeta$. By \cite[Lemma 6.1]{G}, which needs only $L\ge100\,l$,
+\begin{gather*}
+ \E\langle K\rangle_s\le\Big(k^{1/2}+\frac{Ch^{1/2}}{\eta l^d}\Big)^2\le k+ChR^{-2}\Big[\frac R{\eta l^d}+\Big(\frac R{\eta l^d}\Big)^2\Big]=k+o(1)\,hR^{-2},\\
+ \E\sum_x\langle p_x\rangle_s\abs{s_{i(x)}}\le Cl^2k+\eta h\le\Big(\frac{Cl^2}{R^2}+\eta\Big)h=o(1)\,h .
+\end{gather*}
+Let $\tau>0$, and let $\Omega_s$ be the union of the cells with $s_i\le\tau$. By the second bound the expected number of holes outside of $\Omega_s$ is at most $\tau^{-1}o(1)\,h$. The estimate of $D$ in the proof of Proposition~\ref{prop:few} gives here
+\[
+ D\ge(a-\tau-\eta)\,\E\abs{\Omega_s}-\frac{CN}l .
+\]
+
+Now let $0<\zeta<1$. We use the inequality \cite[(3.3)]{IV} for $\psi_s$ and $\Omega_s$, with $\varepsilon=R^{-1}$ and $\mu=\kappa_dR^{-2}$. It holds for every state and every set $\Omega_s$, if $R$ and $L/R$ are larger than a number that depends only on $\zeta$. The translation of the family of the boxes $Q_\iota$ is used there only to bound $\sum_\iota\abs{\Omega_s\cap Q_\iota}$ by $(1+\zeta)\abs{\Omega_s}$, and this is true on the average over all translations. By \eqref{eq:cancel} we have $L_{1,d}\,\mu^{1+d/2}=aJ$. So
+\[
+ (1+\zeta)\,\E\langle K\rangle_s+Q_\zeta R^{-2}\,\E\sum_{x\notin\Omega_s}\langle p_x\rangle_s\ge(\kappa_d-\zeta)\,hR^{-2}-(1+\zeta)\,aJ\,\E\abs{\Omega_s}+\E_*\mathcal X(\Gamma) .
+\]
+We add $(1+\zeta)JD$ and insert the three bounds. The terms with $aJ\,\E\abs{\Omega_s}$ cancel, and we get
+\[
+ (1+\zeta)\,Y(\psi)\ge\kappa_dhR^{-2}+\E_*\mathcal X(\Gamma)-2\Big(\tau+\eta+\frac Cl\Big)NJ-\Big(\zeta+o(1)+\frac{Q_\zeta}\tau\,o(1)\Big)hR^{-2} .
+\]
+Since $hR^d/N\le\rho_*$, we have $hR^{-2}\le\rho_*NJ$, and so also $\zeta\,Y(\psi)\le C\zeta NJ$. Hence all errors together are at most $(2\tau+C\zeta+o(1))NJ$. We choose first $\tau$ and $\zeta\le\xi$ small, depending on $\xi$, and then $R_\xi$ large, depending on $\tau$ and $\zeta$.
+\end{proof}
+
+\subsection{States with nearly the smallest energy}
+
+\begin{proposition}\label{prop:near}
+Let $\ell>0$. There is a function $R_0(\varepsilon,c)$ of $0<\varepsilon<1$ and $0<c\le\frac12\rho_*$ with the following property. Consider a sequence of states of $H_{tJ}$ with $h$ holes on tori $\Lambda$, together with numbers $\varepsilon\to0$ and $c\in(0,\frac12\rho_*]$, such that
+\begin{equation}\label{eq:near}
+ R\ge R_0(\varepsilon,c),\quad L\ge R_0(\varepsilon,c)\,R,\quad\Big\lvert\frac{hR^d}N-c\Big\rvert\le\varepsilon c,\quad\langle H_{tJ}\rangle+2dh-F_0\le(\kappa_d+\varepsilon)\,hR^{-2} .
+\end{equation}
+Then (i) and (ii) of Theorem~\ref{thm:typical} hold for this sequence of states. The numbers $c$ may converge to zero.
+\end{proposition}
+\begin{proof}
+In this proof $o(1)$ is a quantity that goes to zero along the sequence. Some errors vanish for fixed $\varepsilon$ and $c$ if $R\to\infty$ and $L/R\to\infty$. They are smaller than any given function of $\varepsilon$ and $c$ if $R_0(\varepsilon,c)$ is chosen suitably. Since $c$ may go to zero, all bounds have to be relative to the number $h$ of holes and not to $N$.
+
+\emph{Step 1, the excess.} Let $\mu=\kappa_dR^{-2}$ and $\xi=(1-\varepsilon)\varepsilon c$. We take $R_0(\varepsilon,c)\ge R_\xi$. By \eqref{eq:near} we have $hR^d/N\le2c\le\rho_*$, so we can use Lemma~\ref{lem:uniform}. We write $\Omega=\Omega_s\cap Q_\iota$, and $\boldsymbol m=\one_\Omega\boldsymbol n$ for the field of the directions that belongs to $P$. By \eqref{eq:near} also $NJ=NR^{-d-2}\le((1-\varepsilon)c)^{-1}hR^{-2}$. So the error $\xi NJ$ is at most $\varepsilon hR^{-2}$, and \eqref{eq:near} and \eqref{eq:uniform} imply
+\begin{equation}\label{eq:excess}
+ \E_*\mathcal X(\Gamma)\le2\varepsilon\,hR^{-2},\qquad\E\sum_{x\notin\Omega_s}\langle p_x\rangle_s\le\varepsilon h .
+\end{equation}
+Let $F$ be the projection onto the Fermi sea in \cite[Section 2]{IV}, and let $\rho_F$ be its density. By \eqref{eq:cancel} we have $\rho_F=(1+o(1))\rho_*R^{-d}$. Let $V=\E_*\abs\Omega$. By \cite[Lemma 2.1]{IV} and the Cauchy--Schwarz inequality each of the numbers
+\[
+ \E_*\norm{\Gamma-FP}_2^2,\qquad\E_*\Tr\Gamma(1-\Gamma),\qquad\abs{\rho_FV-\E_*\Tr\Gamma}
+\]
+is at most $C(R^{-d}V\,\varepsilon h)^{1/2}+C\varepsilon h$. Since $(1-\varepsilon)h\le\E_*\Tr\Gamma\le h$, it follows that $\rho_FV=(1+o(1))h$. So
+\begin{equation}\label{eq:relative}
+ V=(1+o(1))\,\rho_*^{-1}hR^d,\qquad\E_*\norm{\Gamma-FP}_2^2=o(h),\qquad\E_*\Tr\Gamma(1-\Gamma)=o(h) .
+\end{equation}
+By \cite[(2.2) and Lemma 2.2]{IV} we also have, for every fixed $\ell'$,
+\begin{equation}\label{eq:relative2}
+ \sup_{\abs y\le\ell'R}\E_*\sum_x\abs{\boldsymbol m(x+y)-\boldsymbol m(x)}^2=o(hR^d),\qquad\E_*\abs{B_\omega\cap\Omega}=o(hR^d),
+\end{equation}
+where $B_\omega$ is the set of the flipped sites of the label $\omega$. Finally, the sides of the boxes $Q_\iota$ divided by $R$ go to infinity as $\xi\to0$, and their overlaps are a fraction of the volume that goes to zero. So, for every fixed $\ell'$, the expected number $\E_*$ of the sites $x\in\Omega$ for which the window $W_{\ell'}(x)$ does not lie in $\{\eta_\iota=1\}$ is $o(hR^d)$.
+
+\emph{Step 2, few holes in small sets.} For every $s$, $\omega$, $\iota$ let a set $G\subset\Omega$ be given. If $\E_*\abs G=o(hR^d)$, then $\E_*\Tr\one_G\Gamma=o(h)$. In fact,
+\[
+ \Tr\one_G\Gamma=\norm{\one_G\Gamma}_2^2+\Tr\one_G\Gamma(1-\Gamma)\le2\norm{\Gamma-FP}_2^2+2\norm{\one_GFP}_2^2+\Tr\Gamma(1-\Gamma) ,
+\]
+and $\norm{\one_GFP}_2^2\le\norm{\one_GF}_2^2$, which is $\rho_F\abs G$ for the projection $F$ on $\ell^2(\Z^d)$ and twice as much on $\ell^2(\Z^d;\C^2)$.
+
+We describe the choice of a typical hole. We choose $s$, then $\omega$ with the density $\norm{f_\omega}^2$, then the positions $X$ with the law $\norm{f_\omega(X)}^2/\norm{f_\omega}^2$, and then one of the $h$ holes. Its position is $x_0$. On the average over $s$ and $\omega$, $X$ has the right law, by Lemma~\ref{lem:uniform}. If $x_0\in\Omega_s$, we choose $\iota$ with the probabilities $\eta_\iota(x_0)^2$. The diagonal of $\Gamma_{\omega,\iota}$ is $\eta_\iota(x)^2\one_\Omega(x)$ times the density of the holes at $x$ in the state $f_\omega/\norm{f_\omega}$. So the probability of $x_0\in G$ is $h^{-1}\E_*\Tr\one_G\Gamma$, and this is $o(1)$ for sets $G$ as above. Also $x_0\notin\Omega_s$ has the probability $o(1)$.
+
+For a fixed $\ell'$ and a sequence $\xi'\to0$ that goes to zero slowly we consider the conditions
+\begin{equation}\label{eq:good}
+ W_{\ell'}(x)\subset\{\eta_\iota=1\},\quad\sum_{y\in W_{\ell'}(x)}\abs{\boldsymbol m(y)-\boldsymbol m(x)}^2\le\xi'R^d,\quad\abs{B_\omega\cap\Omega\cap W_{\ell'}(x)}\le\xi'R^d .
+\end{equation}
+By \eqref{eq:relative2} and Markov's inequality the expected number $\E_*$ of the $x\in\Omega$ for which one of them is violated is $o(hR^d)$. So a typical hole satisfies \eqref{eq:good} at $x=x_0$ with probability $1-o(1)$.
+
+\emph{Step 3, windows around typical sites of $\Omega$.} Let $\Omega^\circ=\Omega\cap\{\eta_\iota=1\}$. We choose $s$, $\omega$, $\iota$ and a site $x\in\Omega^\circ$ with the weight of $\E_*$, that is, a function $G(x)$ has the expectation $\E_\circ G=\E_*\sum_{x\in\Omega^\circ}G(x)/\E_*\abs{\Omega^\circ}$. Here $\E_*\abs{\Omega^\circ}=(1+o(1))\rho_*^{-1}hR^d$ by Step 1. With probability $1-o(1)$ the site $x$ satisfies \eqref{eq:good}. Moreover, with $W'=W_{\ell'}(x)$
+\begin{equation}\label{eq:circ}
+ \E_\circ\norm{\one_{W'}(\Gamma-FP)}_2^2+\E_\circ\Tr\one_{W'}\Gamma(1-\Gamma)+\E_\circ\Tr\one_{W'\setminus\Omega_s}\gamma_\omega=o(1) ,
+\end{equation}
+where $\gamma_\omega$ is the one-particle density matrix of $f_\omega/\norm{f_\omega}$. This follows from \eqref{eq:relative} and \eqref{eq:excess}, because every site lies in at most $C\ell'^dR^d$ windows. So a window around $x$ has the properties (4.1) and (4.2) of \cite{IV}, with $\boldsymbol m(x)\ne0$, for every $\ell'$. From these properties it is shown in \cite[Section 4.2]{IV} that the positions of the holes in $W_\ell(x)$, relative to $x$ and divided by $R$, converge in law to the determinantal process $\Xi$ of $F_\infty$, for every $\ell$. If we choose $X$ with the law of $f_\omega/\norm{f_\omega}$, the mean number of holes converges as well. Let $W=W_\ell(x)$. The holes in the windows $W$ that do not lie in $\{\eta_\iota=1\}$ contribute $o(1)$ to this mean, by Step 2, because for such a hole at $y$ the window $W_{2\ell}(y)$ does not lie in $\{\eta_{\iota'}=1\}$ for any $\iota'$. The same holds for the holes outside of $\Omega_s$, by \eqref{eq:circ}. For the other windows we have $\Tr\one_W\Gamma=\norm{\one_W\Gamma}_2^2+\Tr\one_W\Gamma(1-\Gamma)$, and by \eqref{eq:circ} we may replace the first term by $\norm{\one_WFP}_2^2$. This is bounded by a constant $C_\ell$, and in the windows with \eqref{eq:good} it converges to $\rho_*\ell^d$ if $\ell'\to\infty$ slowly. So
+\begin{equation}\label{eq:mean}
+ \E_\circ\Tr\one_W\gamma_\omega\longrightarrow\rho_*\,\ell^d=\E\,\Xi\big([-\tfrac\ell2,\tfrac\ell2)^d\big) .
+\end{equation}
+Hence the numbers of the holes in $W_\ell(x)$ are uniformly integrable.
+
+\emph{Step 4, from sites to holes.} Let $\Phi$ be a bounded function of the finite subsets of the cube $\mathsf C=[-\frac\ell2,\frac\ell2)^d$ that is continuous at every set without points on the boundary. For a hole at $x_i$ let $\Phi_i$ be the value of $\Phi$ at the set of the positions of the other holes in $W_\ell(x_i)$, relative to $x_i$ and divided by $R$. Let $b=[-\frac12,\frac12)^d$ and $b_R=Rb\cap\Z^d$. For every $X$
+\[
+ \abs{b_R}\sum_i\Phi_i=\sum_{x\in\Lambda}\ \sum_{i:\,x_i\in x+b_R}\Phi_i .
+\]
+We take the expectation. On the right side we keep only the pairs with $x_i\in\Omega_s$ and $x\in\Omega^\circ$ for the same $\iota$, where $W_2(x_i)\subset\{\eta_\iota=1\}$. The other pairs contribute at most $o(1)h\abs{b_R}$: the holes with $x_i\notin\Omega_s$ by \eqref{eq:excess}, those with $W_2(x_i)\not\subset\{\eta_\iota=1\}$ by Step 2, and for every $z\in b_R$ the holes with $x_i\in\Omega$ and $x_i-z\notin\Omega$ also by Step 2, because the number of such sites is at most $\sum_x\abs{\boldsymbol m(x+z)-\boldsymbol m(x)}^2$. In the same way we can then add again, for every $x\in\Omega^\circ$, the holes in $x+b_R$ that were left out. So
+\[
+ \frac1h\,\E\sum_i\Phi_i=\frac{\E_*\abs{\Omega^\circ}}{h\abs{b_R}}\;\E_\circ\!\!\sum_{i:\,x_i\in x+b_R}\!\!\Phi_i+o(1)\ \longrightarrow\ \frac1{\rho_*}\,\E\sum_{y\in\Xi\cap b}\Phi\big(((\Xi\setminus\{y\})-y)\cap\mathsf C\big) .
+\]
+Here we used Step 3, and that the sum over $i$ is bounded by a constant times the number of holes in $x+b_R$, which is uniformly integrable. The right side is the expectation of $\Phi$ for the reduced Palm law of $\Xi$ at $0$, that is, for the other points of $\Xi$ if one of its points is at $0$. By \cite{ST} this is the determinantal process with the kernel \eqref{eq:palm}. This proves (i).
+
+\emph{Step 5, the spins.} For fixed $s$ and $X$ and a hole at $x_i$ let $W=W_\ell(x_i)$. By \cite[(L3) and Section 4.3]{IV}, which hold for every fixed $X$, the contribution of the positions $X$ to the expectation of $\mathbf S_W^2$ in $\psi_s$ is at least
+\[
+ \int\norm{f_\omega(X)}^2\,\Big\lvert\sum_{\mathsf D\subset W}(j_{\mathsf D}+1)\,\boldsymbol n_{\mathsf D}\Big\rvert^2\dd\omega-o(\abs W^2)\int\norm{f_\omega(X)}^2\dd\omega ,
+\]
+where the sum runs over the cells $\mathsf D$ of the labels, and $j_{\mathsf D}=\frac12\abs{\mathsf D\setminus X}-\abs{B_{\mathsf D}}$. For a typical hole \eqref{eq:good} holds with $\boldsymbol m(x_0)\ne0$, and the number of holes in $W$ is bounded in probability by (i). Then the sum is $\frac12\abs W(\boldsymbol n(x_0)+o(1))$. So the average of $(\frac12\abs W)^{-2}\langle\mathbf S_W^2\rangle$ over the typical holes is at least $1-o(1)$, and it is at most $1+o(1)$ for every state. It remains to go back from the $\psi_s$ to the given state. The measurement in \cite[Lemma 6.1]{G} uses functions of the operators $A_i$, which commute with the total spins of the cells $B_i$ and with the positions of the holes. Let $W^\circ$ be the union of the cells $B_i\subset W$. For every $X$ the contribution of the positions $X$ to the expectation of $\mathbf S_{W^\circ}^2$ does not change on the average over $s$. So the expectation under the condition that the holes are at $X$ does not change either, if $s$ is averaged with its law under this condition. Since $\abs{W\setminus W^\circ}=o(\abs W)$, this proves (ii).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:typical}}
+Let $M\ge(\ell+3)^2$ be large, $R\ge1$, $q=\lceil MR\rceil$, $w=\lceil M^{1/2}R\rceil$ and $t=w+\lceil\ell R\rceil\le q$. First $M$ is fixed, and we consider the limit in the theorem. We use Proposition~\ref{prop:localize} for the ground state and compare \eqref{eq:localized} with \eqref{eq:upper}. For the boxes with $n_Q\ge1$ let
+\[
+ r_Q=\frac{R^2}{n_Q}\big(\langle H_Q\rangle_{\sigma_Q}+aJ\abs Q\big) .
+\]
+Then
+\[
+ \E\sum_Qn_Q\,r_Q\le\kappa_d\,h+C_0\,h^{1-1/d}+C\Big(\frac{M^{d-1}}R+\frac1{M^{3/2}}\Big)h .
+\]
+By Proposition~\ref{prop:box} we have $r_Q\ge\kappa_d-o(1)$ uniformly, and $\E\sum_Qn_Q\ge(1-CM^{-1/2})h$ by \eqref{eq:dropped}. So $\E\sum_Qn_Q\abs{r_Q-\kappa_d}\le CM^{-1/2}h$ eventually. We call $Q$ \emph{good} if $r_Q\le\kappa_d+M^{-1/4}$. Then
+\begin{equation}\label{eq:bad}
+ \E\sum_{Q\ \rm not\ good}n_Q\le CM^{-1/4}h .
+\end{equation}
+
+Let $\Phi$ and $\Phi_i$ be as in Step 4 of the last proof, with $\abs\Phi\le1$, and let $\Phi_\infty$ be the expectation of $\Phi$ for the determinantal process with the kernel \eqref{eq:palm}. For a box $Q$ let $T_Q$ be the expectation in the state $\sigma_Q$ of $n_Q^{-1}\sum_i\Phi_i$, where the sum runs only over the holes with $D(x_i)\ge\ell R$, so that $W_\ell(x_i)\subset Q$. Let $\nu_Q$ be $n_Q^{-1}$ times the expected number of the other holes in $\sigma_Q$. We claim that there are numbers $\epsilon_M\to0$ and $R_M$ such that
+\begin{equation}\label{eq:TQ}
+ \abs{T_Q-\Phi_\infty}\le\nu_Q+\epsilon_M\qquad\text{for all good }Q\text{, if }R\ge R_M .
+\end{equation}
+To see this let $\varepsilon=2M^{-1/4}$ and $c=\min((4M)^{-d},\frac12\rho_*)$, and let $\Lambda'$ be a large torus whose side is an even multiple of the sides of $Q$. As in the proof of Proposition~\ref{prop:box} we choose $m$ of the translates of $Q$ in $\Lambda'$ such that $m=\lceil cR^{-d}\abs{\Lambda'}/n_Q\rceil$, and take the product of the states $\sigma_Q$ in these translates and of a state without holes on the complement $V'$ of their union that is optimal for $A(V')$. The number of holes is $h'=mn_Q$, and as in Lemma~\ref{lem:insert} the energy $\langle H_{tJ}\rangle+2dh'-F_0(\Lambda')$ is at most
+\[
+ h'R^{-2}\Big(r_Q+\frac{CM^{d-1}}R\Big)\le(\kappa_d+\varepsilon)\,h'R^{-2} ,
+\]
+if $R$ is large. So these states satisfy \eqref{eq:near} if $R\ge R_0(\varepsilon,c)$ and $\Lambda'$ is large. If \eqref{eq:TQ} were wrong, there would be a sequence with $M\to\infty$ and $R$ as large as we like, depending on $M$, and with good boxes $Q$ for which $\abs{T_Q-\Phi_\infty}-\nu_Q$ is bounded from below by a positive number. But a typical hole of the new state is a typical hole of $\sigma_Q$ in one of the translates, and if $W_\ell(x_i)$ lies in this translate, then $\Phi_i$ is the same for the two states. So $h'^{-1}\E\sum_i\Phi_i$ differs from $T_Q$ by at most $\nu_Q$, and it converges to $\Phi_\infty$ by Proposition~\ref{prop:near}. This is a contradiction.
+
+Now we return to the ground state. The expected number of holes with $D(x_i)<t$ is at most $C(M^{-1/2}+\ell M^{-1})h$. For every other hole $i$ the window $W_\ell(x_i)$ lies in the box $Q$ of $x_i$ and in the set $\{D\ge w\}$. So all holes in this window belong to $S$. Since the law of the positions of the holes in $S\cap Q$ for given $S$, $Z$ and $\boldsymbol n$ is the one of $\sigma_Q$, we get with \eqref{eq:bad} and \eqref{eq:TQ}, for large $R$,
+\[
+ \Big\lvert\frac1h\,\E\sum_i\Phi_i-\Phi_\infty\Big\rvert\le\frac1h\,\E\sum_{Q\ \rm good}n_Q\abs{T_Q-\Phi_\infty}+C\big(M^{-1/4}+\ell M^{-1}\big)\le\epsilon_M+C\big(M^{-1/4}+\ell M^{-1}\big) .
+\]
+Here we also used that $\E\sum_Qn_Q\nu_Q$ is at most the expected number of holes with $D(x_i)<t$. Since $M$ is arbitrary, this proves (i).
+
+For (ii) we take for $\Phi_i$ the expectation of $(\frac12\abs W)^{-2}\mathbf S_W^2$, $W=W_\ell(x_i)$, under the condition that the holes are at $X$. It lies in $[0,1+o(1)]$. If $D(x_i)\ge t$, then no hole in $W$ was replaced by a spin, and so the state of the spins in $W$ for given $X$ is the same in $f$ and in $g_{S,Z}$. In $\sigma_Q$ the positions of the holes outside of $Q$ are summed, which does not change the expectations of observables in $Q$. The rest of the proof is the same, with $\Phi_\infty=1$. \qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{EBHA} E. Eisenberg, R. Berkovits, D. A. Huse and B. L. Altshuler, Breakdown of the Nagaoka phase in the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{65} (2002), 134437.
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{FLU} J. K. Freericks, E. H. Lieb and D. Ueltschi, Segregation in the Falicov--Kimball model, Comm. Math. Phys. \textbf{227} (2002), 243--279.
+\bibitem{G} D. Goel, Two holes bind and magnetic phases coexist in the repulsive Hubbard model, preprint, December 2026, doi:10.5281/zenodo.25442552.
+\bibitem{I} D. Goel, A phase-separated state gives the Hubbard doping energy within $3.6$ percent at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25581877.
+\bibitem{II} D. Goel, Splitting into two magnetic phases minimizes the 3D Hubbard doping energy to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25583913.
+\bibitem{III} D. Goel, Splitting into two magnetic phases minimizes the Hubbard doping energy in two dimensions to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25584890.
+\bibitem{IV} D. Goel, Light doping makes the strongly repulsive Hubbard model ferromagnetic on the scale of the holes, preprint, December 2026, doi:10.5281/zenodo.25586832.
+\bibitem{PKH} L. P. Pryadko, S. Kivelson and D. W. Hone, Instability of charge ordered states in doped antiferromagnets, Phys. Rev. Lett. \textbf{80} (1998), 5651--5654.
+\bibitem{PL} W. O. Putikka and M. U. Luchini, Limits on phase separation for two-dimensional strongly correlated electrons, Phys. Rev. B \textbf{62} (2000), 1684.
+\bibitem{ST} T. Shirai and Y. Takahashi, Random point fields associated with certain Fredholm determinants I: fermion, Poisson and boson point processes, J. Funct. Anal. \textbf{205} (2003), 414--463.
+\bibitem{WA} S. R. White and I. Affleck, Density matrix renormalization group analysis of the Nagaoka polaron in the two-dimensional $t$-$J$ model, Phys. Rev. B \textbf{64} (2001), 024411.
+\end{thebibliography}
+
+\end{document}
