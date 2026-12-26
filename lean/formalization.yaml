@@ -1,0 +1,208 @@
+version: v0.4
+project:
+  name: >-
+    Strong Repulsion Gives the Holes in the Hubbard Model the Energy of a Liquid Drop at Every Light Doping
+  description: >-
+    Six results on the square (d = 2) and simple cubic (d = 3) lattices. Use unit hopping t = 1, U > 0,
+    even L >= 4 and N = L^d. For integer 0 <= h <= N the energies E_h
+    and E_{-h} are the total ground energies of V_hop + (U/2) sum_x (n_x - 1)^2 at N - h and N + h electrons. F_h is
+    the total h-hole ground energy of H_{tJ} = Pi V_hop Pi - (4/U) sum_{<x,y>} P_{xy} with no double occupancy.
+    Count each bond once. The singlet projection P_{xy} is 1/4 - S_x . S_y on singly occupied pairs and zero
+    otherwise, with S_x = sigma_x/2 and hbar = 1. X_h = E_h - E_0 - h(U/2 - 2d), Y_h = F_h - F_0 + 2dh, R =
+    (U/4)^{1/(d+2)}. The positive constant a = lim_{even L -> infinity} -F_0/(JN), J = 4/U, is the maximal
+    singlet sum per site in the limit. With tau_2 = pi, tau_3 = 4 pi/3, L_{1,d} = tau_d/((1+d/2)(2 pi)^d),
+    kappa_d = (a/L_{1,d})^{2/(d+2)} and rho_* = tau_d kappa_d^{d/2}/(2 pi)^d. F_infty(y,y') is the kernel of
+    1(-Delta < kappa_d), the integral of exp(i p.(y-y')) over |p|^2 < kappa_d with measure dp/(2 pi)^d. It has
+    diagonal rho_*. S_W sums the site spins, |W| counts sites, and E<.>_X averages the conditional expectation
+    given the hole set X over X and the uniform marked hole.
+    Theorem 1.1. There exist constants 0 < c_0 < C_0 depending only on d such that for every zeta > 0 there exist
+    U_zeta, C_zeta > 0 such that for all U >= U_zeta and all even L >= 4 with L >= C_zeta R, R^2 Z_h >= kappa_d h
+    + c_0 h^{1-1/d} - zeta h for all 1 <= h <= N and Z_h in {X_h, Y_h}; and R^2 X_h <= kappa_d h + C_0 h^{1-1/d}
+    + zeta h and R^2 Y_h <= kappa_d h + C_0 h^{1-1/d} for all 1 <= h < rho_* R^{-d} N.
+    Corollary 1.2. For every zeta > 0 there exists U_zeta > 0 such that for every fixed U >= U_zeta and every
+    sequence of even tori L >= 4 with L -> infinity, 1 <= h_L < rho_* R^{-d} N and h_L -> infinity, both R^2
+    X_{h_L}/h_L and R^2 Y_{h_L}/h_L are bounded and have liminf and limsup in [kappa_d - zeta, kappa_d + zeta].
+    For each such U, each density in [0, rho_* R^{-d}] occurs as a limit of h_L/N along such a sequence.
+    Corollary 1.3. There exist 0 < c_0 < C_0 depending only on d such that for every fixed j >= 1 and every
+    sequence with even L >= 4, U > 0, R -> infinity, and L/R -> infinity, both R^2 X_j and R^2 Y_j are bounded
+    and have liminf and limsup in [kappa_d j + c_0 j^{1-1/d}, kappa_d j + C_0 j^{1-1/d}].
+    Corollary 1.4. Use maximum-norm distance and count each hole itself in pure or mixed H_{tJ} ground states.
+    (a) For every integer H >= 1 and zeta > 0 there exist R_0, M > 0 and a natural number h_0. For R >= R_0, L >=
+    M R, h_0 <= h <= N and h < rho_* R^{-d} N, the expected number of holes with fewer than H holes within M R in
+    an h-hole state is at most zeta h. (b) There is a C > 0 depending only on d. For every integer j >= 1 there
+    exists R_j > 0. For R >= R_j, L >= R_j R and j <= N, in a j-hole state the expected number with fewer than
+    eps j holes within C j^{1/d} R is at most C eps^{1/d} j for every eps > 0.
+    Theorem 1.5. Fix ell > 0. Along any sequence of ground states (pure or mixed) of H_{tJ} on even tori L >= 4
+    with U > 0, R -> infinity, L/R -> infinity, h -> infinity, 1 <= h <= N, and h < rho_* R^{-d} N, there is a
+    unique reduced Palm determinantal point process mu_palm on [-ell/2, ell/2]^d with kernel F_infty(y,y') -
+    rho_*^{-1} F_infty(y,0) F_infty(0,y') such that (i) the positions of the other holes, relative to x_0 and
+    divided by R, in W = x_0 + (R[-ell/2, ell/2)^d cap Z^d) around a uniformly chosen hole x_0 converge in law to
+    mu_palm, and (ii) ((1/2)|W|)^{-2} E<S_W^2>_X -> 1.
+    Corollary 1.6. For every zeta > 0 there exists U_zeta > 0 such that for every fixed U >= U_zeta and every
+    sequence of even tori L >= 4 with L -> infinity, h_L -> infinity and h_L/N -> 0, eventually |(E_h + E_{-h} -
+    2 E_0)/h - (U - 4 d + 2 kappa_d R^{-2})| <= 3 zeta R^{-2}.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el, math.SP, math.PR]
+  msc2020: [82B10, 82D40, 81V74, 35P15]
+sources:
+- title: "Strong Repulsion Gives the Holes in the Hubbard Model the Energy of a Liquid Drop at Every Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25587402
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25587402
+  relationship: formalizes
+  note: >-
+    Preprint, December 24, 2026 (version 1). Compares Theorem 1.1, Corollaries 1.2, 1.3, 1.4, Theorem 1.5,
+    and Corollary 1.6. Supporting results in the library include Lemma 2.1, Proposition 2.2, Theorem 2.3,
+    Proposition 3.1, Lemma 4.1, Proposition 4.2, a form of Proposition 5.1, Lemma 6.1, a form of Lemma 7.1,
+    Proposition 7.2, and the case of the Shirai-Takahashi reduced Palm kernel (1.5) for the Fermi projection
+    1(-Delta < kappa_d) on [-ell/2, ell/2]^d in d = 2 and d = 3.
+- title: "Light Doping Makes the Strongly Repulsive Hubbard Model Ferromagnetic on the Scale of the Holes"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25586833
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25586833
+  relationship: background
+  note: >-
+    Version 1, December 24, 2026. Reference [IV] uses the concept DOI 10.5281/zenodo.25586832.
+    The included HubbardFerro library proves the excess, spin and determinantal process bounds used here.
+- title: "Splitting into Two Magnetic Phases Minimizes the Hubbard Doping Energy in Two Dimensions to Leading Order at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25584890
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25584890
+  relationship: background
+  note: >-
+    Preprint, December 2026. The two-dimensional doping energy, phase separation, and pair-function framework.
+    The library HubbardPlane is included with its proofs.
+- title: "Splitting into Two Magnetic Phases Minimizes the 3D Hubbard Doping Energy to Leading Order at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25583913
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25583913
+  relationship: background
+  note: >-
+    Preprint, December 2026. The three-dimensional doping energy, phase separation, and pair-function framework.
+    The library HubbardTexture is included with its proofs.
+- title: "A Phase-Separated State Gives the Hubbard Doping Energy Within 3.6 Percent at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25581877
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25581877
+  relationship: background
+  note: >-
+    Preprint, December 2026. Cell spin directions, loop bounds, and phase-separated trial states.
+    The library HubbardDoping is included with its proofs.
+- title: "Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25442552
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25442552
+  relationship: background
+  note: >-
+    Preprint, December 20, 2026. Core lattice Hamiltonians, Schrieffer-Wolff comparison, and exchange density.
+    The library HubbardCoexistence is included with its proofs.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Strong Repulsion Gives the Holes in the Hubbard Model the Energy of a Liquid Drop at Every Light Doping
+  abstract: >-
+    Machine-checked proofs of Theorem 1.1, Corollaries 1.2, 1.3, 1.4, Theorem 1.5, and Corollary 1.6
+    of the source paper from Lean's three standard axioms alone. For d = 2 or 3 there exist dimension-only
+    constants 0 < c_0 < C_0. For each zeta > 0 there are U_zeta, C_zeta > 0 such that when U >= U_zeta
+    and even L >= max(4, C_zeta R), both excess energies Z_h in {X_h, Y_h} satisfy
+    R^2 Z_h >= kappa_d h + c_0 h^{1-1/d} - zeta h for 1 <= h <= N. Under the same conditions on L and U, for 1 <= h < rho_* R^{-d} N,
+    R^2 X_h <= kappa_d h + C_0 h^{1-1/d} + zeta h and R^2 Y_h <= kappa_d h + C_0 h^{1-1/d}.
+    The corollaries treat fixed repulsion, fixed hole counts, clusters and the dilute energy quotient.
+    In projected t-J ground states on even tori of side L >= 4 with U > 0, R -> infinity,
+    L/R -> infinity, h -> infinity, 1 <= h <= N and h < rho_* R^{-d} N, choose one hole uniformly.
+    For each fixed ell > 0 the other holes in its half-open window of side ell R, centered at that hole
+    and rescaled by 1/R, converge in law to the reduced Palm process of 1(-Delta < kappa_d) in the
+    box of side ell. In the same limit the expected squared spin of that window divided by (|W|/2)^2 tends to one.
+status:
+  scope: >-
+    All six main Section 1 statements are compared and proved without outside assumptions. Supporting results
+    in the library include Lemma 2.1, Proposition 2.2, Theorem 2.3, Proposition 3.1, Lemma 4.1,
+    Proposition 4.2, a form of Proposition 5.1, Lemma 6.1, a form of Lemma 7.1, Proposition 7.2, and the
+    case of the Shirai-Takahashi reduced Palm kernel (1.5) for 1(-Delta < kappa_d) on [-ell/2, ell/2]^d
+    in d = 2 and d = 3. Proposition 5.1 is used through its weighted estimates. Neither exported form
+    asserts disjointness, torus coverage or the paper's random set S. Disjointness is proved internally.
+    The form of Lemma 7.1 allows the threshold to depend on the window length and two auxiliary bounds.
+    At sufficiently large fixed U along the sequences of Corollary 1.6 the library proves an eventual
+    separation of the many-hole quotient from the one-hole gap E_1 + E_{-1} - 2 E_0.
+    The thermodynamic energy density and its derivatives, the comparison of the derivative jump
+    with that gap, the numerical values in (1.6), the greedy covering after Corollary 1.4 and the
+    literature discussion are outside the formalization. The zero count refers to the solution
+    and its libraries. RegistryChallenge has six open specifications proved in RegistrySolution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The independent statements bind constants separately. Sec1.joint_energy_bounds proves Theorem 1.1
+    and Corollaries 1.2, 1.3 and 1.6 with a common choice of c_0, C_0 and U_zeta. RegistrySolution
+    obtains all four by projection. Corollaries 1.2 and 1.3 include boundedness in both directions
+    and the order of the lower and upper limits. This avoids conventional values that real liminf or
+    limsup may take if a required bound fails. Corollary 1.4 and Theorem 1.5 use density operators
+    and specify h <= N or j <= N to avoid truncation of the electron count. Theorem 1.5 states existence and uniqueness of the
+    reduced Palm determinantal law satisfying the stated limits; the library also proves existence and
+    uniqueness from the reduced Palm correlations alone in Sec7Palm.palm_dpp_exists_unique.
+    WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HubbardSurface
+  statements:
+  - source: "Theorem 1.1. d = 2 and d = 3. There exist 0 < c_0 < C_0 depending only on d such that for every zeta > 0 there exist U_zeta, C_zeta > 0 such that for all U >= U_zeta and even L >= max(4, C_zeta R): R^2 Z_h >= kappa_d h + c_0 h^{1-1/d} - zeta h for 1 <= h <= N and Z_h in {X_h, Y_h}, and R^2 X_h <= kappa_d h + C_0 h^{1-1/d} + zeta h, R^2 Y_h <= kappa_d h + C_0 h^{1-1/d} for 1 <= h < rho_* R^{-d} N."
+    lean: HubbardSurface.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.2 (Every low doping at fixed repulsion). d = 2 and d = 3. For every zeta > 0 there exists U_zeta > 0 such that for every fixed U >= U_zeta and every sequence of even tori L >= 4 with L -> infinity, 1 <= h_L < rho_* R^{-d} N and h_L -> infinity, both R^2 X_{h_L}/h_L and R^2 Y_{h_L}/h_L are bounded and have liminf and limsup in [kappa_d - zeta, kappa_d + zeta]. For each such U, each density in [0, rho_* R^{-d}] occurs as a limit of h_L/N along such a sequence."
+    lean: HubbardSurface.corollary_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.3 (A fixed number of holes). d = 2 and d = 3. There exist 0 < c_0 < C_0 depending only on d such that for every fixed j >= 1 and every sequence with even L >= 4, U > 0, R -> infinity, and L/R -> infinity, both R^2 X_j and R^2 Y_j are bounded and have liminf and limsup in [kappa_d j + c_0 j^{1-1/d}, kappa_d j + C_0 j^{1-1/d}]."
+    lean: HubbardSurface.corollary_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.4 (Clusters in H_{tJ} ground states, parts (a) and (b)). d = 2 and d = 3, U > 0, even L >= 4. Use maximum-norm distance and count each hole itself in pure or mixed H_{tJ} ground states. (a) For every integer H >= 1 and zeta > 0 there exist R_0, M > 0 and a natural number h_0. For R >= R_0, L >= M R, h_0 <= h <= N and h < rho_* R^{-d} N, the expected number of holes with fewer than H holes within M R in an h-hole state is at most zeta h. (b) There is a C > 0 depending only on d. For every integer j >= 1 there exists R_j > 0. For R >= R_j, L >= R_j R and j <= N, in a j-hole state the expected number with fewer than eps j holes within C j^{1/d} R is at most C eps^{1/d} j for every eps > 0."
+    lean: HubbardSurface.corollary_1_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.5 (The neighborhood of a typical hole in H_{tJ}, parts (i) and (ii)). d = 2 and d = 3, ell > 0. Along any sequence of ground states (pure or mixed) of H_{tJ} on even tori L >= 4 with U > 0, R -> infinity, L/R -> infinity, h -> infinity, 1 <= h <= N, and h < rho_* R^{-d} N, there is a unique reduced Palm determinantal point process mu_palm on [-ell/2, ell/2]^d with kernel F_infty(y,y') - rho_*^{-1} F_infty(y,0) F_infty(0,y') such that (i) the positions of the other holes, relative to x_0 and divided by R, in W = x_0 + (R[-ell/2, ell/2)^d cap Z^d) around a uniformly chosen hole x_0 converge in law to mu_palm, and (ii) ((1/2)|W|)^{-2} E<S_W^2>_X -> 1. F_infty(y,y') is the kernel of 1(-Delta < kappa_d), the integral of exp(i p.(y-y')) over |p|^2 < kappa_d with measure dp/(2 pi)^d. It has diagonal rho_*. S_W sums the site spins, |W| counts sites, and E<.>_X averages the conditional expectation given the hole set X over X and the uniform marked hole."
+    lean: HubbardSurface.theorem_1_5
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 1.6 (The jump of the chemical potential at half filling). d = 2 and d = 3. For every zeta > 0 there exists U_zeta > 0 such that for every fixed U >= U_zeta and every sequence of even tori L >= 4 with L -> infinity, h_L -> infinity and h_L/N -> 0, eventually |(E_h + E_{-h} - 2 E_0)/h - (U - 4 d + 2 kappa_d R^{-2})| <= 3 zeta R^{-2}. Here E_{+h} = E_h and E_{-h} use the centered, unit-hopping Hamiltonian and total energies at N - h and N + h electrons."
+    lean: HubbardSurface.corollary_1_6
+    module: RegistryChallenge
+    status: proved
