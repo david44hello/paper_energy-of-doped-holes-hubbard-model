@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HubbardSurface.theorem_1_1",
+    "HubbardSurface.corollary_1_2",
+    "HubbardSurface.corollary_1_3",
+    "HubbardSurface.corollary_1_4",
+    "HubbardSurface.theorem_1_5",
+    "HubbardSurface.corollary_1_6"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
